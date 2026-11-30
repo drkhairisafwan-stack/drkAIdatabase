@@ -27,6 +27,7 @@
        <a href="#templates" data-bm="Templat AI">AI Templates</a>
        <a href="#claude" data-bm="Tutorial Claude">Claude Tutorial</a>
        <a href="#sessions" data-bm="Sesi">Sessions</a>
+       <a href="#claude-code" data-bm="Claude Code">Claude Code</a>
        <a href="#ask" data-bm="Tanya saya">Ask Me</a>
      </nav>
      <div class="tools">
@@ -361,7 +362,91 @@ Guna Bahasa Melayu formal. Setiap tindakan mesti nyatakan "siapa buat, bila siap
      </div>
    </section>
 
-   <!-- Sessions Section - NOW 03 -->
+   <!-- Claude Code Section - 02b (advanced layer on top of 02) -->
+  <section id="claude-code" aria-labelledby="claude-code-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="claude-code-title"><span data-bm="Claude Code: bina alat &amp; automasi">Claude Code: build tools &amp; automate</span> <span class="num">02b</span></h2>
+        <p class="kicker" data-bm="Tahap lanjutan — bukan sekadar bersembang">Advanced level — beyond chatting</p>
+        <p data-bm="Claude di claude.ai hanya bersembang dengan anda. Claude Code pula boleh membaca, menulis dan mengubah fail dalam satu folder di komputer anda — jadi ia boleh menulis skrip, membina laman web dan menjalankan kerja berulang. Anda terangkan hasil yang dimahukan dalam bahasa biasa, dan ia buat kerja teknikalnya. Bahagian ini untuk yang sudah selesa dengan Tutorial Claude di atas dan mahu melangkah lebih jauh.">Claude at claude.ai only chats with you. Claude Code can read, write and change files in a folder on your computer — so it can write scripts, build websites and run repetitive jobs. You describe the outcome in plain language and it does the technical work. This part is for people already comfortable with the Claude tutorial above who want to go further.</p>
+        <p style="font-size:12.5px;color:var(--muted);" data-bm="Memerlukan langganan Claude berbayar (sekitar USD 20 sebulan mengikut video rujukan; semak harga semasa di claude.com). Ia boleh mengubah fail anda — jangan guna pada folder yang mengandungi data pesakit atau data penyelidikan.">Needs a paid Claude plan (about US$20 a month per the reference video; check current pricing at claude.com). It can change your files — never point it at a folder holding patient or research data.</p>
+      </div>
+
+      <!-- What's different -->
+      <div class="grid capabilities" role="list">
+        <article class="capability" role="listitem">
+          <div class="cap-icon">📁</div>
+          <h4 data-bm="Bekerja dalam folder anda">Works inside your folder</h4>
+          <p data-bm="Buka satu folder kosong sebagai ruang kerja. Claude Code membaca dan mengubah fail di situ — dalam app atau terminal, termasuk dalam VS Code.">Open an empty folder as your workspace. Claude Code reads and changes the files there — in the app or terminal, including inside VS Code.</p>
+        </article>
+        <article class="capability" role="listitem">
+          <div class="cap-icon">🧠</div>
+          <h4 data-bm="Otak projek: CLAUDE.md">Project brain: CLAUDE.md</h4>
+          <p data-bm="Fail nota yang dibaca Claude pada permulaan setiap sesi. Taip /init untuk menjana satu. Ringkaskan — fail yang pendek lebih berkesan.">A notes file Claude reads at the start of every session. Type /init to generate one. Keep it short — a concise file works better.</p>
+        </article>
+        <article class="capability" role="listitem">
+          <div class="cap-icon">🛡️</div>
+          <h4 data-bm="Mod kebenaran">Permission modes</h4>
+          <p data-bm="Tekan Shift+Tab untuk tukar mod. Manual: minta kebenaran sebelum ubah. Plan: buat pelan dan tunggu anda lulus. Auto: hampir sendiri. Mod “bypass permissions” berisiko — elakkan.">Press Shift+Tab to switch. Manual: asks before changing anything. Plan: drafts a plan and waits for your approval. Auto: mostly on its own. “Bypass permissions” is risky — avoid it.</p>
+        </article>
+        <article class="capability capability-gold" role="listitem">
+          <div class="cap-icon">⚡</div>
+          <h4 data-bm="Model &amp; usaha berfikir">Models &amp; effort</h4>
+          <p data-bm="Haiku paling murah, Sonnet pertengahan, Opus paling berkuasa. Tetapan “effort” menentukan berapa lama Claude berfikir — sederhana atau tinggi biasanya mencukupi.">Haiku is cheapest, Sonnet is the middle option, Opus is the most capable. The “effort” setting controls how long Claude thinks — medium or high is usually enough.</p>
+        </article>
+        <article class="capability" role="listitem">
+          <div class="cap-icon">🧩</div>
+          <h4 data-bm="Skill &amp; kerja selari">Skills &amp; parallel work</h4>
+          <p data-bm="Simpan arahan yang berkesan sebagai skill supaya boleh diguna semula. Beberapa tugasan boleh dijalankan serentak.">Save instructions that work as a skill so you can reuse them. Several tasks can run at the same time.</p>
+        </article>
+        <article class="capability" role="listitem">
+          <div class="cap-icon">🔌</div>
+          <h4 data-bm="Sambung ke aplikasi lain">Connect to other apps</h4>
+          <p data-bm="Penyambung seperti GitHub, Slack, Linear, Asana dan Trello. Anda juga boleh jadualkan tugas berulang dan hasilkan halaman web untuk dikongsi.">Connectors such as GitHub, Slack, Linear, Asana and Trello. You can also schedule recurring tasks and produce web pages to share.</p>
+        </article>
+      </div>
+
+      <!-- 4 Steps -->
+      <h3 class="sub" data-bm="Cara mula — 4 langkah">How to start — 4 steps</h3>
+      <div class="fmt steps">
+        <div class="step">
+          <span class="n" data-bm="Langkah 1">Step 1</span>
+          <h3 data-bm="Pasang &amp; log masuk">Install &amp; sign in</h3>
+          <p data-bm="Muat turun app Claude Code (claude.com/download, Mac atau Windows), atau pasang versi terminal. Log masuk dengan akaun Claude berbayar.">Download the Claude Code app (claude.com/download, Mac or Windows), or install the terminal version. Sign in with a paid Claude account.</p>
+        </div>
+        <div class="step">
+          <span class="n" data-bm="Langkah 2">Step 2</span>
+          <h3 data-bm="Buka folder kosong">Open an empty folder</h3>
+          <p data-bm="Cipta folder baharu untuk satu projek dan buka sebagai ruang kerja. Jangan buka folder yang ada fail sensitif.">Create a new folder for one project and open it as the workspace. Don't open a folder that holds sensitive files.</p>
+        </div>
+        <div class="step">
+          <span class="n" data-bm="Langkah 3">Step 3</span>
+          <h3 data-bm="Terangkan hasil, bukan langkah">Describe the outcome, not the steps</h3>
+          <p data-bm="Contoh: “Bina satu halaman web ringkas untuk senarai semak sesi latihan.” Mulakan dalam mod Plan supaya anda boleh semak pelan dahulu.">Example: “Build a simple web page for a training-session checklist.” Start in Plan mode so you can review the plan first.</p>
+        </div>
+        <div class="step">
+          <span class="n" data-bm="Langkah 4">Step 4</span>
+          <h3 data-bm="Semak, betulkan, baru guna">Check, correct, then use</h3>
+          <p data-bm="Baca apa yang diubah. Sesi yang panjang menjadi lebih perlahan, lebih mahal dan kurang tepat — mulakan sesi baharu apabila bertukar topik.">Read what changed. Long sessions get slower, costlier and less accurate — start a new session when you switch topics.</p>
+        </div>
+      </div>
+
+      <!-- Chat vs Code -->
+      <div class="guard" style="margin-top:48px;">
+        <h3 data-bm="Ingat sebelum mula">Remember before you start</h3>
+        <ul>
+          <li><span>💬</span><span data-bm="claude.ai = bersembang sahaja. Ia tidak mengubah fail di komputer anda.">claude.ai = chat only. It doesn't change files on your computer.</span></li>
+          <li><span>💻</span><span data-bm="Claude Code = boleh mengubah fail, menulis skrip dan membina laman web. Berbayar.">Claude Code = can change files, write scripts and build websites. Paid.</span></li>
+          <li><span>🔒</span><span data-bm="Jangan masukkan data pesakit, penyelidikan atau maklumat rahsia ke dalam mana-mana alat AI.">Never enter patient, research or confidential data into any AI tool.</span></li>
+          <li><span>✍️</span><span data-bm="AI boleh silap. Baca dan betulkan sebelum guna; jangan hantar output mentah.">AI can be wrong. Read and correct before using; never send raw output.</span></li>
+        </ul>
+      </div>
+
+      <p style="margin-top:18px;font-size:12.5px;color:var(--muted);" data-bm="Rujukan: dua video kursus Claude Code oleh Nick Saraev di YouTube (kursus 5 minit dan kursus penuh 4 jam). Kandungan di atas ialah ringkasan saya, bukan sokongan rasmi Anthropic.">Reference: two Claude Code course videos by Nick Saraev on YouTube (the 5-minute course and the 4-hour course). The content above is my own summary, not official Anthropic material.</p>
+    </div>
+  </section>
+
+  <!-- Sessions Section - NOW 03 -->
    <section id="sessions" aria-labelledby="sessions-title">
      <div class="container">
        <div class="head">
@@ -427,6 +512,7 @@ Guna Bahasa Melayu formal. Setiap tindakan mesti nyatakan "siapa buat, bila siap
        <ul>
          <li><a href="#templates" data-bm="Templat AI">AI prompt templates</a></li>
          <li><a href="#claude" data-bm="Tutorial Claude">Claude tutorial</a></li>
+        <li><a href="#claude-code" data-bm="Claude Code (lanjutan)">Claude Code (advanced)</a></li>
          <li><a href="#sessions" data-bm="Sesi praktikal">Practical sessions</a></li>
          <li><a href="#ask" data-bm="Tanya saya">Ask me</a></li>
        </ul>
