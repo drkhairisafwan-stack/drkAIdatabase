@@ -10,6 +10,8 @@
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Montserrat:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
  <link rel="stylesheet" href="shared.css">
+ <!-- Three.js for 3D interactive elements -->
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
  <a class="skip-link" href="#main">Skip to content</a>
@@ -24,9 +26,56 @@
        </span>
      </a>
      <nav class="utama" id="nav" aria-label="Main navigation">
-       <a href="#templates" data-bm="Templat AI">AI Templates</a>
-       <a href="#claude" data-bm="Tutorial Claude">Claude Tutorial</a>
-       <a href="#sessions" data-bm="Sesi">Sessions</a>
+       <div class="nav-item has-dropdown">
+         <a href="#templates" data-bm="Templat AI">AI Templates ▾</a>
+         <div class="dropdown-panel">
+           <div class="dropdown-col">
+             <h4 data-bm="Jelajah Templat">Explore Templates</h4>
+             <a href="#templates" data-bm="1. Surat Jemputan Rasmi">1. Formal Invitation Letter</a>
+             <a href="#templates" data-bm="2. Laporan Mingguan Pejabat">2. Weekly Office Report</a>
+             <a href="#templates" data-bm="3. Minit Mesyuarat">3. Meeting Minutes</a>
+           </div>
+           <div class="dropdown-col">
+             <h4 data-bm="Panduan">Guides</h4>
+             <a href="#templates" data-bm="Cara Guna Pantas">How to Use (Quick)</a>
+             <a href="#templates" data-bm="Mengapa Templat Ini?">Why These Templates</a>
+           </div>
+         </div>
+       </div>
+
+       <div class="nav-item has-dropdown">
+         <a href="#claude" data-bm="Tutorial Claude">Claude Tutorial ▾</a>
+         <div class="dropdown-panel">
+           <div class="dropdown-col">
+             <h4 data-bm="Keupayaan">Capabilities</h4>
+             <a href="#claude" data-bm="Tulis Surat & Emel">Write Letters & Emails</a>
+             <a href="#claude" data-bm="Ringkas & Terjemah">Summarise & Translate</a>
+             <a href="#claude" data-bm="Belajar & Rancang">Learn & Plan</a>
+           </div>
+           <div class="dropdown-col">
+             <h4 data-bm="Langkah & Idea">Steps & Ideas</h4>
+             <a href="#claude" data-bm="Panduan 5 Langkah">5-Step Guide</a>
+             <a href="#claude" data-bm="6 Idea Untuk Cuba">6 Ideas to Try</a>
+             <a href="#claude" data-bm="Langkah Keselamatan">Safety Guardrails</a>
+           </div>
+         </div>
+       </div>
+
+       <div class="nav-item has-dropdown">
+         <a href="#sessions" data-bm="Sesi">Sessions ▾</a>
+         <div class="dropdown-panel">
+           <div class="dropdown-col">
+             <h4 data-bm="Sesi Aktif">Active Sessions</h4>
+             <a href="#sessions" data-bm="Örebro & Jururawat (Dis 2026)">Örebro & Nurses (Dec 2026)</a>
+             <a href="#sessions" data-bm="AI untuk Kesihatan Awam">AI for Public Health</a>
+           </div>
+           <div class="dropdown-col">
+             <h4 data-bm="Arkib">Archive</h4>
+             <a href="#sessions" data-bm="Rekod & Nota Lepas">Past Recordings</a>
+           </div>
+         </div>
+       </div>
+
        <a href="#claude-code" data-bm="Claude Code">Claude Code</a>
        <a href="#ask" data-bm="Tanya saya">Ask Me</a>
      </nav>
@@ -40,8 +89,9 @@
  </header>
 
  <main id="main">
-   <!-- Hero -->
+   <!-- Hero with Three.js 3D Canvas Background -->
    <section class="hero" id="top" aria-labelledby="hero-title">
+     <canvas id="hero-canvas"></canvas>
      <div class="container">
        <div>
          <span class="eyebrow">Kota Bharu, Kelantan</span>
