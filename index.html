@@ -37,22 +37,31 @@
  </header>
 
  <main id="main">
-   <!-- Hero -->
+   <!-- Hero: introduction -->
    <section class="hero">
      <div class="container">
        <div>
-         <span class="eyebrow">Ask me anything</span>
-         <h1>Ask me anything.<br>I'll get back to you.</h1>
-         <p class="lead">
-           Questions on public health, the DrPH research, the teaching loop, or the
-           AI prompt templates below — send it through and I'll answer.
+         <span class="eyebrow">Kota Bharu, Kelantan</span>
+         <h1><span id="hero-h1a">Public health,</span><br><em id="hero-h1b">made practical.</em></h1>
+         <p class="lead" id="hero-lead">I'm <strong>Dr Khairi Safwan</strong> — a public-health physician and DrPH candidate at Universiti Sains Malaysia. I work where clinical medicine, health research and AI meet, and I turn what I learn into things you can use the same day.</p>
+         <p class="reply-promise">
+           <span class="ico">✉</span><span id="hero-reply">Ask me anything — I reply by email, usually within 2–3 working days.</span>
          </p>
          <div class="actions">
-           <a class="btn" href="#ask">Ask me</a>
-           <a class="btn ghost" href="#templates">Browse templates</a>
+           <a class="btn" id="hero-cta1" href="#ask">Ask me</a>
+           <a class="btn ghost" id="hero-cta2" href="#templates">Browse templates</a>
          </div>
        </div>
-       <div class="hero-img" aria-hidden="true"></div>
+       <aside class="hero-img" aria-label="About Khairi">
+         <div class="pc-mark">KS</div>
+         <p class="pc-name">Dr Khairi Safwan</p>
+         <p class="pc-title">Public-health physician · DrPH candidate</p>
+         <ul class="pc-list">
+           <li><span class="ic">🎓</span><span><b>Universiti Sains Malaysia</b> — Community Medicine</span></li>
+           <li><span class="ic">🩺</span><span><b>Research</b> — work ability &amp; nurses' health</span></li>
+           <li><span class="ic">☕</span><span><b>Co-founder</b> — Crema by Kupi Sejuk</span></li>
+         </ul>
+       </aside>
      </div>
    </section>
 
@@ -68,14 +77,14 @@
        </div>
        <div class="contact">
          <div class="info">
-           <div class="row"><span class="ico">✉</span><div><strong>Email</strong> <a href="mailto:khairi@example.com">khairi@example.com</a></div></div>
+           <div class="row"><span class="ico">✉</span><div><strong>Email</strong> <a href="mailto:drkhairisafwan@gmail.com">drkhairisafwan@gmail.com</a></div></div>
            <div class="row"><span class="ico">📍</span><div><strong>Base</strong> <span>Kota Bharu, Kelantan</span></div></div>
            <div class="row"><span class="ico">🩺</span><div><strong>Role</strong> <span>Public-health physician · DrPH candidate, USM</span></div></div>
            <div class="row"><span class="ico">⏱</span><div><strong>Reply</strong> <span>Usually within 2–3 working days</span></div></div>
          </div>
          <form id="contactForm" action="#" method="post">
-           <input name="name" type="text" placeholder="Nama" autocomplete="name" required>
-           <input name="email" type="email" placeholder="Emel" autocomplete="email" required>
+           <input name="name" type="text" id="ph-name" placeholder="Name" autocomplete="name" required>
+           <input name="email" type="email" id="ph-email" placeholder="Email" autocomplete="email" required>
            <select name="topic" id="topic">
              <option value="research">Research</option>
              <option value="public-health">Public health</option>
@@ -83,8 +92,8 @@
              <option value="template">Template request</option>
              <option value="other">Something else</option>
            </select>
-           <textarea name="message" placeholder="Apa yang anda nak tanya?" required></textarea>
-           <button class="btn" type="submit">Hantar</button>
+           <textarea name="message" id="ph-message" placeholder="What would you like to ask?" required></textarea>
+           <button class="btn" id="btn-send" type="submit">Send</button>
          </form>
        </div>
      </div>
@@ -192,8 +201,8 @@ Guna Bahasa Melayu formal. Setiap tindakan mesti nyatakan "siapa buat, bila siap
        <div class="head">
          <h2 id="h-sessions">Live sessions <span class="num">03</span></h2>
          <p>
-           Short, hands-on sessions on the research and the teaching loop. Open to
-           clinicians, researchers, and anyone who wants to apply the method.
+           Short, hands-on sessions on research and practical AI use. Open to
+           clinicians, researchers, and anyone who wants to learn.
          </p>
        </div>
        <div class="grid cards">

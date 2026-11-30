@@ -47,7 +47,7 @@ const I18N = {
     "h-templates": "AI prompt templates",
     "summary-templates": "Copy-paste prompts for recurring office work — invitation letters, weekly reports, meeting minutes. Fill the [brackets], paste into ChatGPT or Claude, then review before sending.",
     "h-sessions": "Live sessions",
-    "summary-sessions": "Short, hands-on sessions on the research and the teaching loop. Open to clinicians, researchers, and anyone who wants to apply the method.",
+    "summary-sessions": "Short, hands-on sessions on research and practical AI use. Open to clinicians, researchers, and anyone who wants to learn.",
     "label-nav-templates": "Templates",
     "label-nav-sessions": "Sessions",
     "label-nav-ask": "Ask me",
@@ -59,14 +59,23 @@ const I18N = {
     "btn-notify": "Notify me",
     "btn-send": "Send",
     "reply-time": "Usually within 2–3 working days",
+    "hero-h1a": "Public health,",
+    "hero-h1b": "made practical.",
+    "hero-lead": "I'm <strong>Dr Khairi Safwan</strong> — a public-health physician and DrPH candidate at Universiti Sains Malaysia. I work where clinical medicine, health research and AI meet, and I turn what I learn into things you can use the same day.",
+    "hero-reply": "Ask me anything — I reply by email, usually within 2–3 working days.",
+    "hero-cta1": "Ask me",
+    "hero-cta2": "Browse templates",
+    "@ph-name": "Name",
+    "@ph-email": "Email",
+    "@ph-message": "What would you like to ask?",
   },
   BM: {
     "h-ask": "Tanya saya",
-    "summary-ask": "Apa-apa — soalan penyelidikan, masalah kesihatan awam, templat yang anda perlukan, atau sesi yang ingin Anda jalankan. Isi ini dan saya akan balas melalui emel.",
+    "summary-ask": "Apa-apa — soalan penyelidikan, isu kesihatan awam, templat yang anda perlukan, atau sesi yang anda mahu saya kendalikan. Isi ini dan saya akan balas melalui emel.",
     "h-templates": "Templat prompt AI",
     "summary-templates": "Templat salin-tanam untuk kerja pejabat yang berulang — surat jemputan, laporan mingguan, minit mesyuarat. Isi [brackets], paste ke ChatGPT atau Claude, semak sebelum hantar.",
     "h-sessions": "Sesi langsung",
-    "summary-sessions": "Sesi pendek dan praktikal tentang penyelidikan dan litar pengajian. Bukan sahaja untuk clinician, tetapi juga untuk mana-mana yang ingin mengaplikasi kaedah ini.",
+    "summary-sessions": "Sesi pendek dan praktikal tentang penyelidikan dan penggunaan AI. Terbuka kepada doktor, penyelidik dan sesiapa yang ingin belajar.",
     "label-nav-templates": "Templat",
     "label-nav-sessions": "Sesi",
     "label-nav-ask": "Tanya saya",
@@ -78,14 +87,29 @@ const I18N = {
     "btn-notify": "Beritahu saya",
     "btn-send": "Hantar",
     "reply-time": "Biasanya dalam 2–3 hari kerja",
+    "hero-h1a": "Kesihatan awam,",
+    "hero-h1b": "yang praktikal.",
+    "hero-lead": "Saya <strong>Dr Khairi Safwan</strong> — pakar kesihatan awam dan calon DrPH di Universiti Sains Malaysia. Saya bekerja di persimpangan perubatan klinikal, penyelidikan kesihatan dan AI, dan menukar apa yang saya belajar kepada perkara yang boleh anda guna hari itu juga.",
+    "hero-reply": "Tanya apa sahaja — saya balas melalui emel, biasanya dalam 2–3 hari bekerja.",
+    "hero-cta1": "Tanya saya",
+    "hero-cta2": "Lihat templat",
+    "@ph-name": "Nama",
+    "@ph-email": "Emel",
+    "@ph-message": "Apa yang anda nak tanya?",
   }
 };
 
 function applyLang(lang) {
   const dict = I18N[lang];
   for (const [key, val] of Object.entries(dict)) {
+    if (key.startsWith("@")) {
+      const p = document.getElementById(key.slice(1));
+      if (p) p.placeholder = val;
+      continue;
+    }
     const el = document.getElementById(key);
-    if (el) el.textContent = val;
+    if (!el) continue;
+    if (/<[a-z]/i.test(val)) el.innerHTML = val; else el.textContent = val;
   }
   const label = document.getElementById("langToggle");
   label.textContent = lang === "EN" ? "BM" : "EN";
@@ -94,7 +118,7 @@ function applyLang(lang) {
 }
 
 langToggle.addEventListener("click", () => {
-  const next = langToggle.textContent === "EN" ? "BM" : "EN";
+  const next = langToggle.textContent.trim() === "BM" ? "BM" : "EN"; // button shows the language you will switch to
   applyLang(next);
 });
 
@@ -116,7 +140,7 @@ if (form) {
     const body = encodeURIComponent(
       `From: ${name} <${email}>\nTopic: ${topic}\n\n---\n${message}\n\n---\nSent via khairi ask-me endpoint`
     );
-    window.location.href = `mailto:khairi@example.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:drkhairisafwan@gmail.com?subject=${subject}&body=${body}`;
   });
 }
 
