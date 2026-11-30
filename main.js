@@ -1,147 +1,111 @@
-/* Khairi Safwan · ask-me endpoint · 1.0
-   Dependency-free: sticky header scroll, mobile nav, BM/EN toggle, mailto form. */
-
+/* Khairi Safwan · personal site · v2.0
+   Dependency-free: sticky nav, EN/BM toggle (data-bm), Hermes simulator, copy buttons, mailto form. */
 (function () {
 "use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-const $ = (s) => document.querySelector(s);
-const langToggle = $("#langToggle");
-const navBtn = $("#navBtn");
-const nav = $("#nav");
-
-// Active-link sync on scroll
-const sections = Array.from(document.querySelectorAll("main section[id]"));
+/* ── Nav: active link on scroll + mobile menu ── */
+const sections = $$("main section[id]");
 let ticking = false;
-
 function onScroll() {
-  const y = window.scrollY + 120;
-  let current = sections[0] ? sections[0].id : "";
-  for (const s of sections) {
-    if (y >= s.offsetTop) current = s.id;
-  }
-  document.querySelectorAll("nav.utama a").forEach((a) => {
-    a.classList.toggle("active", a.getAttribute("href") === "#" + current);
-  });
+  const y = window.scrollY + 140;
+  let cur = "";
+  for (const s of sections) if (y >= s.offsetTop) cur = s.id;
+  $$("nav.utama a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
   ticking = false;
 }
-
-window.addEventListener("scroll", () => {
-  if (!ticking) {
-    window.requestAnimationFrame(onScroll);
-    ticking = true;
-  }
-});
-
-// Mobile nav
+window.addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } });
+const navBtn = $("#navBtn"), nav = $("#nav");
 navBtn.addEventListener("click", () => {
-  const open = navBtn.getAttribute("aria-expanded") === "true";
-  navBtn.setAttribute("aria-expanded", String(!open));
-  nav.style.display = open ? "flex" : "flex";
+  const open = nav.classList.toggle("open");
+  navBtn.setAttribute("aria-expanded", String(open));
 });
+$$("nav.utama a").forEach((a) => a.addEventListener("click", () => { nav.classList.remove("open"); navBtn.setAttribute("aria-expanded", "false"); }));
 
-// ── Bilingual toggle ──────────────────────────────────────────────
-const I18N = {
-  EN: {
-    "h-ask": "Ask me",
-    "summary-ask": "Anything — a research question, a public-health problem, a template you want, or a session you'd like me to run. Fill this in and I'll reply by email.",
-    "h-templates": "AI prompt templates",
-    "summary-templates": "Copy-paste prompts for recurring office work — invitation letters, weekly reports, meeting minutes. Fill the [brackets], paste into ChatGPT or Claude, then review before sending.",
-    "h-sessions": "Live sessions",
-    "summary-sessions": "Short, hands-on sessions on research and practical AI use. Open to clinicians, researchers, and anyone who wants to learn.",
-    "label-nav-templates": "Templates",
-    "label-nav-sessions": "Sessions",
-    "label-nav-ask": "Ask me",
-    "label-lang-en": "EN",
-    "label-lang-bm": "BM",
-    "role-desc": "Public-health physician · DrPH candidate, USM",
-    "addr": "Kota Bharu, Kelantan",
-    "btn-sessions": "Book a session",
-    "btn-notify": "Notify me",
-    "btn-send": "Send",
-    "reply-time": "Usually within 2–3 working days",
-    "hero-h1a": "Public health,",
-    "hero-h1b": "made practical.",
-    "hero-lead": "I'm <strong>Dr Khairi Safwan</strong> — a public-health physician and DrPH candidate at Universiti Sains Malaysia. I work where clinical medicine, health research and AI meet, and I turn what I learn into things you can use the same day.",
-    "hero-reply": "Ask me anything — I reply by email, usually within 2–3 working days.",
-    "hero-cta1": "Ask me",
-    "hero-cta2": "Browse templates",
-    "@ph-name": "Name",
-    "@ph-email": "Email",
-    "@ph-message": "What would you like to ask?",
-  },
-  BM: {
-    "h-ask": "Tanya saya",
-    "summary-ask": "Apa-apa — soalan penyelidikan, isu kesihatan awam, templat yang anda perlukan, atau sesi yang anda mahu saya kendalikan. Isi ini dan saya akan balas melalui emel.",
-    "h-templates": "Templat prompt AI",
-    "summary-templates": "Templat salin-tanam untuk kerja pejabat yang berulang — surat jemputan, laporan mingguan, minit mesyuarat. Isi [brackets], paste ke ChatGPT atau Claude, semak sebelum hantar.",
-    "h-sessions": "Sesi langsung",
-    "summary-sessions": "Sesi pendek dan praktikal tentang penyelidikan dan penggunaan AI. Terbuka kepada doktor, penyelidik dan sesiapa yang ingin belajar.",
-    "label-nav-templates": "Templat",
-    "label-nav-sessions": "Sesi",
-    "label-nav-ask": "Tanya saya",
-    "label-lang-en": "EN",
-    "label-lang-bm": "BM",
-    "role-desc": "Doktor kesihatan awam · calon doktor, USM",
-    "addr": "Kota Bharu, Kelantan",
-    "btn-sessions": "Mesan sesi",
-    "btn-notify": "Beritahu saya",
-    "btn-send": "Hantar",
-    "reply-time": "Biasanya dalam 2–3 hari kerja",
-    "hero-h1a": "Kesihatan awam,",
-    "hero-h1b": "yang praktikal.",
-    "hero-lead": "Saya <strong>Dr Khairi Safwan</strong> — pakar kesihatan awam dan calon DrPH di Universiti Sains Malaysia. Saya bekerja di persimpangan perubatan klinikal, penyelidikan kesihatan dan AI, dan menukar apa yang saya belajar kepada perkara yang boleh anda guna hari itu juga.",
-    "hero-reply": "Tanya apa sahaja — saya balas melalui emel, biasanya dalam 2–3 hari bekerja.",
-    "hero-cta1": "Tanya saya",
-    "hero-cta2": "Lihat templat",
-    "@ph-name": "Nama",
-    "@ph-email": "Emel",
-    "@ph-message": "Apa yang anda nak tanya?",
-  }
+/* ── Language toggle: every [data-bm] holds the BM text; EN is captured from the HTML ── */
+let lang = "EN";
+$$("[data-bm]").forEach((el) => { el.dataset.en = el.innerHTML; });
+$$("[data-ph-bm]").forEach((el) => { el.dataset.phEn = el.placeholder; });
+
+const SIM = {
+  EN: [
+    { tab: "Weekly report", task: "Turn this week's raw notes into a one-page report for my supervisor.", plan: "1) Fast model reads the notes and groups them by project.\n2) Standard model drafts the report in formal Malay.\n3) Hermes lists open issues and next week's plan.", check: "Every item must trace to a line in the notes. Nothing invented. Draft is shown to me — it is not sent." },
+    { tab: "Thesis statistics", task: "Choose and justify the regression model for my work-ability outcome.", plan: "1) drphbot drafts the analysis plan.\n2) Deep model reviews assumptions and model choice.\n3) friday re-checks every number against the data file.", check: "Second-opinion model critiques the plan. Output separates verified results from inference. No result is reported without a source." },
+    { tab: "Café Reel", task: "Plan a Reel and caption for this week's new drink.", plan: "1) cremabot sets the angle and writes the BM caption.\n2) A production step prepares the visuals.\n3) cremabot reviews against the brand rules.", check: "Facts (prices, hours, names) are checked against café records. It waits for Hanani's and my approval — nothing is posted automatically." },
+    { tab: "Literature check", task: "Verify the references in my draft chapter.", plan: "1) A reference bot looks up each citation.\n2) Standard model flags mismatches.\n3) Hermes reports what is verified and what is not.", check: "Unverifiable references are marked [CITATION NEEDED], never guessed. Final list goes to me for sign-off." }
+  ],
+  BM: [
+    { tab: "Laporan mingguan", task: "Susun nota mentah minggu ini menjadi laporan satu muka surat untuk penyelia saya.", plan: "1) Model pantas baca nota dan kumpul ikut projek.\n2) Model standard tulis draf dalam BM formal.\n3) Hermes senaraikan isu terbuka dan pelan minggu depan.", check: "Setiap perkara mesti ada asal dalam nota. Tiada yang direka. Draf ditunjuk kepada saya — tidak dihantar." },
+    { tab: "Statistik tesis", task: "Pilih dan justifikasikan model regresi untuk outcome keupayaan kerja saya.", plan: "1) drphbot draf pelan analisis.\n2) Model mendalam semak andaian dan pilihan model.\n3) friday semak semula setiap nombor dengan fail data.", check: "Model pendapat kedua mengkritik pelan. Output memisahkan keputusan disahkan daripada inferens. Tiada keputusan tanpa sumber." },
+    { tab: "Reel kafe", task: "Rancang Reel dan kapsyen untuk minuman baharu minggu ini.", plan: "1) cremabot tetapkan sudut dan tulis kapsyen BM.\n2) Langkah produksi sediakan visual.\n3) cremabot semak ikut peraturan jenama.", check: "Fakta (harga, waktu, nama) disemak dengan rekod kafe. Menunggu kelulusan Hanani dan saya — tiada posting automatik." },
+    { tab: "Semak literatur", task: "Sahkan rujukan dalam draf bab saya.", plan: "1) Bot rujukan semak setiap sitasi.\n2) Model standard tanda yang tidak sepadan.\n3) Hermes laporkan yang disahkan dan yang belum.", check: "Rujukan tidak dapat disahkan ditanda [CITATION NEEDED], tidak diteka. Senarai akhir diberi kepada saya untuk kelulusan." }
+  ]
 };
-
-function applyLang(lang) {
-  const dict = I18N[lang];
-  for (const [key, val] of Object.entries(dict)) {
-    if (key.startsWith("@")) {
-      const p = document.getElementById(key.slice(1));
-      if (p) p.placeholder = val;
-      continue;
-    }
-    const el = document.getElementById(key);
-    if (!el) continue;
-    if (/<[a-z]/i.test(val)) el.innerHTML = val; else el.textContent = val;
-  }
-  const label = document.getElementById("langToggle");
-  label.textContent = lang === "EN" ? "BM" : "EN";
-  document.documentElement.lang = lang === "EN" ? "en" : "ms";
-  label.setAttribute("aria-label", `Switch to ${lang === "EN" ? "Bahasa Malaysia" : "English"}`);
+let simIdx = 0;
+function renderSim(animate) {
+  const items = SIM[lang];
+  const tabs = $("#simTabs");
+  tabs.innerHTML = "";
+  items.forEach((it, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = it.tab; b.setAttribute("role", "tab");
+    b.className = i === simIdx ? "on" : ""; b.setAttribute("aria-selected", i === simIdx);
+    b.addEventListener("click", () => { simIdx = i; renderSim(true); });
+    tabs.appendChild(b);
+  });
+  const it = items[simIdx];
+  [["simTask", it.task], ["simPlan", it.plan], ["simCheck", it.check]].forEach(([id, t], k) => {
+    const p = document.getElementById(id);
+    p.textContent = t;
+    p.classList.remove("fade");
+    if (animate) { void p.offsetWidth; p.style.animationDelay = (k * 0.18) + "s"; p.classList.add("fade"); }
+  });
 }
 
-langToggle.addEventListener("click", () => {
-  const next = langToggle.textContent.trim() === "BM" ? "BM" : "EN"; // button shows the language you will switch to
-  applyLang(next);
+function applyLang(next) {
+  lang = next;
+  $$("[data-bm]").forEach((el) => { el.innerHTML = next === "BM" ? el.getAttribute("data-bm") : el.dataset.en; });
+  $$("[data-ph-bm]").forEach((el) => { el.placeholder = next === "BM" ? el.dataset.phBm : el.dataset.phEn; });
+  const t = $("#langToggle");
+  t.textContent = next === "EN" ? "BM" : "EN";           // button shows the language you will switch to
+  t.setAttribute("aria-label", next === "EN" ? "Tukar ke Bahasa Melayu" : "Switch to English");
+  document.documentElement.lang = next === "EN" ? "en" : "ms";
+  $$(".copy").forEach((b) => { b.textContent = next === "EN" ? "Copy" : "Salin"; });
+  renderSim(false);
+}
+$("#langToggle").addEventListener("click", () => applyLang(lang === "EN" ? "BM" : "EN"));
+
+/* ── Copy buttons on prompt templates ── */
+$$(".tpl-body").forEach((box) => {
+  const pre = $("pre", box);
+  if (!pre) return;
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "copy"; b.textContent = "Copy";
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(pre.innerText); b.textContent = lang === "EN" ? "Copied ✓" : "Disalin ✓"; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = lang === "EN" ? "Press ⌘C" : "Tekan ⌘C"; }
+    setTimeout(() => { b.textContent = lang === "EN" ? "Copy" : "Salin"; }, 1800);
+  });
+  box.appendChild(b);
 });
 
-// Start EN
-applyLang("EN");
+/* ── "Notify me" preselects the Session topic ── */
+$$("[data-topic]").forEach((a) => a.addEventListener("click", () => { const s = $("#topic"); if (s) s.value = a.dataset.topic; }));
 
-// ── Mailto form: compose a real email to Khairi ───────────────────
+/* ── Mailto form ── */
 const form = $("#contactForm");
 if (form) {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const fd = new FormData(form);
-    const name = fd.get("name") || "";
-    const email = fd.get("email") || "";
-    const topic = fd.get("topic") || "";
-    const message = fd.get("message") || "";
-
+    const name = fd.get("name") || "", email = fd.get("email") || "", topic = fd.get("topic") || "", message = fd.get("message") || "";
     const subject = encodeURIComponent(`Website enquiry — ${topic} (${name})`);
-    const body = encodeURIComponent(
-      `From: ${name} <${email}>\nTopic: ${topic}\n\n---\n${message}\n\n---\nSent via khairi ask-me endpoint`
-    );
+    const body = encodeURIComponent(`From: ${name} <${email}>\nTopic: ${topic}\n\n---\n${message}\n\n---\nSent via Khairi's website`);
     window.location.href = `mailto:drkhairisafwan@gmail.com?subject=${subject}&body=${body}`;
   });
 }
 
+applyLang("EN");
+onScroll();
 })();

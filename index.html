@@ -3,8 +3,9 @@
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Khairi Safwan — Ask me anything</title>
- <meta name="description" content="Ask Khairi Safwan a question — public health, the DrPH research, teaching, or the AI prompt templates. Send it through and he will get back to you.">
+ <title>Dr Khairi Safwan — Public health, made practical</title>
+ <meta name="description" content="Dr Khairi Safwan — public-health physician and DrPH candidate (USM). Claude tutorial for everyday life, AI prompt templates, public-health sessions, and how my AI team Hermes works.">
+ <meta name="theme-color" content="#1d1b18">
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Montserrat:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
@@ -15,20 +16,22 @@
 
  <header class="top">
    <div class="container">
-     <a class="brand" href="index.html" aria-label="Khairi Safwan — home">
+     <a class="brand" href="#top" aria-label="Khairi Safwan — home">
        <span class="mark">KS</span>
        <span>
          <span class="name">Khairi Safwan</span>
-         <span class="role">Public-health physician · DrPH candidate</span>
+         <span class="role" data-bm="Doktor kesihatan awam · calon DrPH">Public-health physician · DrPH candidate</span>
        </span>
      </a>
-     <nav class="utama" aria-label="Utama">
-       <a href="#templates">Templates</a>
-       <a href="#sessions">Sessions</a>
-       <a href="#ask">Ask me</a>
+     <nav class="utama" id="nav" aria-label="Main">
+       <a href="#projects" data-bm="Projek">Projects</a>
+       <a href="#templates" data-bm="Templat">Templates</a>
+       <a href="#claude" data-bm="Tutorial Claude">Claude tutorial</a>
+       <a href="#sessions" data-bm="Sesi">Sessions</a>
+       <a href="#ask" data-bm="Tanya saya">Ask me</a>
      </nav>
      <div class="tools">
-       <button class="lang" id="langToggle" type="button" aria-label="Switch language">EN</button>
+       <button class="lang" id="langToggle" type="button" aria-label="Switch language">BM</button>
        <button class="burger" id="navBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
          <span></span><span></span><span></span>
        </button>
@@ -37,74 +40,127 @@
  </header>
 
  <main id="main">
-   <!-- Hero: introduction -->
-   <section class="hero">
+   <!-- Hero -->
+   <section class="hero" id="top">
      <div class="container">
        <div>
          <span class="eyebrow">Kota Bharu, Kelantan</span>
-         <h1><span id="hero-h1a">Public health,</span><br><em id="hero-h1b">made practical.</em></h1>
-         <p class="lead" id="hero-lead">I'm <strong>Dr Khairi Safwan</strong> — a public-health physician and DrPH candidate at Universiti Sains Malaysia. I work where clinical medicine, health research and AI meet, and I turn what I learn into things you can use the same day.</p>
+         <h1><span data-bm="Kesihatan awam,">Public health,</span><br><em data-bm="yang praktikal.">made practical.</em></h1>
+         <p class="lead" data-bm="Saya <strong>Dr Khairi Safwan</strong> — pakar kesihatan awam dan calon DrPH di Universiti Sains Malaysia. Saya bekerja di persimpangan perubatan klinikal, penyelidikan kesihatan dan AI, dan menukar apa yang saya belajar kepada perkara yang boleh anda guna hari itu juga.">I'm <strong>Dr Khairi Safwan</strong> — a public-health physician and DrPH candidate at Universiti Sains Malaysia. I work where clinical medicine, health research and AI meet, and I turn what I learn into things you can use the same day.</p>
          <p class="reply-promise">
-           <span class="ico">✉</span><span id="hero-reply">Ask me anything — I reply by email, usually within 2–3 working days.</span>
+           <span class="ico">✉</span><span data-bm="Tanya apa sahaja — saya balas melalui emel, biasanya dalam 2–3 hari bekerja.">Ask me anything — I reply by email, usually within 2–3 working days.</span>
          </p>
          <div class="actions">
-           <a class="btn" id="hero-cta1" href="#ask">Ask me</a>
-           <a class="btn ghost" id="hero-cta2" href="#templates">Browse templates</a>
+           <a class="btn" href="#ask" data-bm="Tanya saya">Ask me</a>
+           <a class="btn ghost" href="#projects" data-bm="Lihat projek">See my projects</a>
          </div>
        </div>
        <aside class="hero-img" aria-label="About Khairi">
          <div class="pc-mark">KS</div>
          <p class="pc-name">Dr Khairi Safwan</p>
-         <p class="pc-title">Public-health physician · DrPH candidate</p>
+         <p class="pc-title" data-bm="Doktor kesihatan awam · calon DrPH">Public-health physician · DrPH candidate</p>
          <ul class="pc-list">
-           <li><span class="ic">🎓</span><span><b>Universiti Sains Malaysia</b> — Community Medicine</span></li>
-           <li><span class="ic">🩺</span><span><b>Research</b> — work ability &amp; nurses' health</span></li>
-           <li><span class="ic">☕</span><span><b>Co-founder</b> — Crema by Kupi Sejuk</span></li>
+           <li><span class="ic">🎓</span><span data-bm="<b>Universiti Sains Malaysia</b> — Perubatan Komuniti"><b>Universiti Sains Malaysia</b> — Community Medicine</span></li>
+           <li><span class="ic">🩺</span><span data-bm="<b>Penyelidikan</b> — keupayaan kerja &amp; kesihatan jururawat"><b>Research</b> — work ability &amp; nurses' health</span></li>
+           <li><span class="ic">☕</span><span data-bm="<b>Pengasas bersama</b> — Crema by Kupi Sejuk"><b>Co-founder</b> — Crema by Kupi Sejuk</span></li>
          </ul>
        </aside>
      </div>
    </section>
 
-   <!-- Ask me -->
-   <section id="ask">
+   <!-- Proof strip -->
+   <div class="stripbar" aria-label="Highlights">
+     <div class="container">
+       <div class="sb"><b>DrPH</b><span data-bm="Universiti Sains Malaysia">Universiti Sains Malaysia</span></div>
+       <div class="sb"><b>BM · EN</b><span data-bm="Dwibahasa sepenuhnya">Fully bilingual</span></div>
+       <div class="sb"><b>4</b><span data-bm="peringkat model AI">AI model levels</span></div>
+       <div class="sb"><b>My OK</b><span data-bm="sebelum apa-apa diposkan, dibelanjakan atau dipadam">before anything posts, spends or deletes</span></div>
+     </div>
+   </div>
+
+   <!-- Projects: Hermes -->
+   <section id="projects">
      <div class="container">
        <div class="head">
-         <h2 id="h-ask">Ask me <span class="num">01</span></h2>
-         <p id="summary-ask">
-           Anything — a research question, a public-health problem, a template you want,
-           or a session you'd like me to run. Fill this in and I'll reply by email.
-         </p>
+         <h2><span data-bm="Projek">Projects</span> <span class="num">01</span></h2>
+         <p class="kicker">Hermes</p>
        </div>
-       <div class="contact">
-         <div class="info">
-           <div class="row"><span class="ico">✉</span><div><strong>Email</strong> <a href="mailto:drkhairisafwan@gmail.com">drkhairisafwan@gmail.com</a></div></div>
-           <div class="row"><span class="ico">📍</span><div><strong>Base</strong> <span>Kota Bharu, Kelantan</span></div></div>
-           <div class="row"><span class="ico">🩺</span><div><strong>Role</strong> <span>Public-health physician · DrPH candidate, USM</span></div></div>
-           <div class="row"><span class="ico">⏱</span><div><strong>Reply</strong> <span>Usually within 2–3 working days</span></div></div>
+       <div class="feature">
+         <div>
+           <h3 class="big" data-bm="Satu pasukan ejen,<br>bukan bot dalam kotak.">An agent with a team,<br>not a bot with a box.</h3>
+           <p class="muted" data-bm="Chatbot menjawab satu soalan. Hermes merancang, menyerahkan kerja kepada pakar, menyemak setiap jawapan, dan menunggu persetujuan saya.">A chatbot answers one question. Hermes plans, delegates to specialists, checks every answer, and waits for my OK.</p>
          </div>
-         <form id="contactForm" action="#" method="post">
-           <input name="name" type="text" id="ph-name" placeholder="Name" autocomplete="name" required>
-           <input name="email" type="email" id="ph-email" placeholder="Email" autocomplete="email" required>
-           <select name="topic" id="topic">
-             <option value="research">Research</option>
-             <option value="public-health">Public health</option>
-             <option value="session">Session invite</option>
-             <option value="template">Template request</option>
-             <option value="other">Something else</option>
-           </select>
-           <textarea name="message" id="ph-message" placeholder="What would you like to ask?" required></textarea>
-           <button class="btn" id="btn-send" type="submit">Send</button>
-         </form>
+         <div class="pillars">
+           <div class="pillar"><span class="pn">Planning</span><h4>🧠 <span data-bm="Bot utama (JARVIS)">Boss bot (JARVIS)</span></h4><p data-bm="Pecahkan matlamat kepada tugasan. Tentukan siapa buat apa, pada tahap model yang mana.">Takes a goal and splits it into tasks. Decides which specialist does what, at which model level.</p></div>
+           <div class="pillar"><span class="pn">Memory</span><h4>👥 <span data-bm="Bot pakar">Specialist bots</span></h4><p data-bm="Setiap satu ada satu tugas dan ingatan sendiri.">Each has one job and its own memory.</p></div>
+           <div class="pillar"><span class="pn">Guarded</span><h4>🔀 <span data-bm="Delegasi + semakan">Delegation + checks</span></h4><p data-bm="Kerja ringkas guna model pantas. Kerja besar naik ke model lebih kuat. Tiada apa diposkan, dibelanjakan atau dipadam tanpa persetujuan saya.">Quick jobs go to fast models. Big work climbs to stronger ones. Nothing posts, spends, or deletes without my OK.</p></div>
+         </div>
+       </div>
+
+       <h3 class="sub" data-bm="Otak di belakang Hermes — empat peringkat model">The brain behind Hermes — four model levels</h3>
+       <p class="muted" data-bm="Mula murah. Naik hanya apabila tugas memerlukannya.">Start cheap. Climb only when the task deserves it.</p>
+       <div class="tbl-wrap">
+         <table class="levels">
+           <thead><tr><th>Level</th><th>Model</th><th data-bm="Sesuai untuk">Best for</th><th data-bm="Kelajuan">Speed</th><th data-bm="Kos">Cost</th></tr></thead>
+           <tbody>
+             <tr><td><span class="lv">⚡ Fast</span></td><td><b>Claude Haiku 5.5</b> <em class="def" data-bm="(lalai)">(default)</em></td><td data-bm="Carian, ringkasan, suntingan mudah, balasan pantas">Lookups, summaries, simple edits, quick replies</td><td>⚡ Instant</td><td><span class="cost lo">Lowest</span></td></tr>
+             <tr><td><span class="lv">🧩 Standard</span></td><td><b>Claude Sonnet 5.5</b></td><td data-bm="Draf emel, bahan pengajaran, nota mesyuarat, kerja harian">Drafting emails, lesson prep, meeting notes, daily work</td><td>⚡ Fast</td><td><span class="cost lo">Low</span></td></tr>
+             <tr><td><span class="lv">🔬 Deep</span></td><td><b>Claude Opus 5.5</b></td><td data-bm="Reka bentuk tesis, statistik, keputusan sukar, semakan akhir">Thesis design, statistics, hard decisions, final review</td><td>🐌 Slower</td><td><span class="cost hi">Higher</span></td></tr>
+             <tr><td><span class="lv">🧐 2nd opinion</span></td><td><b>GPT-6 Luna</b> <em class="def" data-bm="(syarikat berbeza)">(different company)</em></td><td data-bm="Mengkritik pelan, cari titik buta — tidak pernah buat kerja itu sendiri">Critiques the plan, finds blind spots — never does the work itself</td><td>🐌 Slower</td><td><span class="cost mid">On demand</span></td></tr>
+           </tbody>
+         </table>
+       </div>
+
+       <h3 class="sub" data-bm="Setiap bot ada satu tugas dan ingatan sendiri">Each bot has one job and its own memory</h3>
+       <div class="grid bots">
+         <article class="bot"><span class="tag">Café</span><h4>☕ cremabot</h4><p data-bm="Operasi &amp; pemasaran Crema Cafe — Reels, carousel, kapsyen, pemantauan pesaing.">Crema Cafe operations &amp; marketing — Reels, carousels, captions, competitor tracking.</p></article>
+         <article class="bot"><span class="tag">Thesis</span><h4>🎓 drphbot</h4><p data-bm="Kerja tesis DrPH — reka bentuk, instrumen, etika, analisis data, bab, manuskrip.">DrPH thesis work — design, instruments, ethics, data analysis, chapters, manuscripts.</p></article>
+         <article class="bot"><span class="tag">Learning</span><h4>📚 profbot</h4><p data-bm="Belajar &amp; mengajar — menyelidik topik, menyimpan perpustakaan pengetahuan, menjejak perkembangan baharu.">Learning &amp; teaching — researches topics, keeps the knowledge library, tracks what's new.</p></article>
+         <article class="bot"><span class="tag">Ops</span><h4>⚙️ vision</h4><p data-bm="Pembaikan sistem — rujukan skill, prompt lapuk, header YAML, restart cron, tampalan kod.">System repairs — skill references, stale prompts, YAML headers, cron restarts, code patches.</p></article>
+         <article class="bot"><span class="tag">Numbers</span><h4>📊 friday</h4><p data-bm="Nombor &amp; bukti — pengesahan data penyelidikan, statistik, semakan fakta.">Numbers &amp; evidence — research data verification, statistics, fact-checking.</p></article>
+         <article class="bot"><span class="tag">Critic</span><h4>😈 ultron</h4><p data-bm="Peguam syaitan — membantah pelan untuk menangkap titik buta sebelum saya lulus.">Devil's advocate — argues against plans to catch blind spots before I approve.</p></article>
+       </div>
+
+       <h3 class="sub" data-bm="Satu matlamat masuk. Jawapan yang disemak keluar.">One goal in. A checked answer out.</h3>
+       <ol class="flow">
+         <li><span class="fi">👤</span><b data-bm="Saya tetapkan matlamat">I set the goal</b></li>
+         <li><span class="fi">🧠</span><b data-bm="Hermes merancang &amp; menghala">Hermes plans &amp; routes</b></li>
+         <li><span class="fi">🤖</span><b data-bm="Bot buat kerja">Bots do the work</b></li>
+         <li><span class="fi">✅</span><b data-bm="Disemak, kemudian saya putuskan">Checked, then I decide</b></li>
+       </ol>
+
+       <div class="sim" id="sim">
+         <div class="sim-head">
+           <h3 data-bm="Lihat Hermes mengendalikan satu tugas">Watch Hermes handle a task</h3>
+           <p class="muted small" data-bm="Contoh ilustrasi aliran kerja — bukan data sebenar.">Illustrative walk-through of the workflow — not real data.</p>
+         </div>
+         <div class="sim-tabs" role="tablist" id="simTabs"></div>
+         <div class="sim-out" aria-live="polite">
+           <div class="so"><span class="sl" data-bm="Tugas">Task</span><p id="simTask">—</p></div>
+           <div class="so"><span class="sl" data-bm="Pelan">Plan</span><p id="simPlan">—</p></div>
+           <div class="so"><span class="sl" data-bm="Semakan">Check</span><p id="simCheck">—</p></div>
+         </div>
+       </div>
+
+       <div class="guard">
+         <h3 data-bm="🛡️ Apa yang tidak akan berlaku tanpa saya">🛡️ What never happens without me</h3>
+         <ul>
+           <li><span>📣</span><b data-bm="Posting, mesej atau emel atas nama saya">Posting, messaging or emailing as me</b><em data-bm="Setiap kali, saya setuju">My OK each time</em></li>
+           <li><span>💳</span><b data-bm="Perbelanjaan berbayar atau model berbayar baharu">Paid spend or new paid models</b><em data-bm="Saya setuju">My OK</em></li>
+           <li><span>🗑️</span><b data-bm="Memadam apa-apa">Deleting anything</b><em data-bm="Arkib, bukan padam">Archive, not delete</em></li>
+           <li><span>🔬</span><b data-bm="Data penyelidikan &amp; sitasi">Research data and citations</b><em data-bm="Tidak pernah direka">Never invented</em></li>
+           <li><span>🔒</span><b data-bm="Data pesakit, kakitangan &amp; perniagaan">Patient, staff and business figures</b><em data-bm="Kekal peribadi">Stay private</em></li>
+         </ul>
        </div>
      </div>
    </section>
 
-   <!-- Templates: AI prompt templates -->
-   <section id="templates">
+   <!-- Templates -->
+   <section id="templates" class="alt">
      <div class="container">
        <div class="head">
-         <h2 id="h-templates">AI prompt templates <span class="num">02</span></h2>
-         <p id="summary-templates">Copy-paste prompts for recurring office work — invitation letters, weekly reports, meeting minutes. Fill the [brackets], paste into ChatGPT or Claude, then review before sending.</p>
+         <h2><span data-bm="Templat prompt AI">AI prompt templates</span> <span class="num">02</span></h2>
+         <p data-bm="Templat salin-tanam untuk kerja pejabat yang berulang — surat jemputan, laporan mingguan, minit mesyuarat. Isi [kurungan], paste ke ChatGPT atau Claude, semak sebelum hantar.">Copy-paste prompts for recurring office work — invitation letters, weekly reports, meeting minutes. Fill the [brackets], paste into ChatGPT or Claude, then review before sending.</p>
        </div>
 
        <div class="tpl-wrap">
@@ -195,31 +251,184 @@ Guna Bahasa Melayu formal. Setiap tindakan mesti nyatakan "siapa buat, bila siap
      </div>
    </section>
 
+   <!-- Claude tutorial -->
+   <section id="claude" class="alt">
+     <div class="container">
+       <div class="head">
+         <h2><span data-bm="Claude untuk kehidupan seharian">Claude for everyday life</span> <span class="num">03</span></h2>
+         <p class="kicker" data-bm="Tutorial laman web — bukan bengkel">Web tutorial — not a workshop</p>
+         <p data-bm="Claude ialah pembantu AI buatan Anthropic. Anda bercakap dengan Claude dalam bahasa biasa — Bahasa Melayu atau Bahasa Inggeris — dan ia membantu anda menulis, meringkaskan, menterjemah, merancang dan memeriksa. Tak perlu tahu code. Tutorial ini menunjukkan apa yang Claude boleh buat dalam kehidupan seharian, dan cara mula dalam lima minit.">Claude is an AI assistant made by Anthropic. You talk to Claude in plain language — Bahasa Melayu or English — and it helps you write, summarise, translate, plan and check things. You don't need to code. This tutorial shows what Claude can do in everyday life, and how to start in five minutes.</p>
+       </div>
+
+       <div class="strip" style="margin-top:26px;">
+         <div class="col"><h4 data-bm="Tulis surat &amp; emel">Write letters &amp; emails</h4><p data-bm="Surat cuti, balasan emel susah, surat rasmi — siap dalam minit.">Sick-leave letters, tricky replies, formal letters — done in minutes.</p></div>
+         <div class="col"><h4 data-bm="Ringkaskan &amp; terjemah">Summarise &amp; translate</h4><p data-bm="Risalah panjang jadi poin utama. BM ke BI atau sebaliknya.">A long document becomes key points. Malay to English, or the other way.</p></div>
+         <div class="col"><h4 data-bm="Belajar &amp; mengajar">Learn &amp; teach</h4><p data-bm="Terangkan sesuatu macam budak 12 tahun. Buat soalan kuiz untuk anak.">Explain something like a 12-year-old. Make quiz questions for the kids.</p></div>
+         <div class="col gold"><h4 data-bm="Rancang minggu &amp; senarai">Plan the week &amp; lists</h4><p data-bm="Bajet cuti, menu, senarai barang, ikhtisar mesyuarat.">Budget a holiday, a menu, a shopping list, meeting notes.</p></div>
+       </div>
+
+       <h3 class="sub" data-bm="Cara guna — 5 langkah">How to use it — 5 steps</h3>
+       <div class="fmt">
+         <div class="step">
+           <span class="n" data-bm="Langkah 1">Step 1</span>
+           <h3 data-bm="Buka Claude">Open Claude</h3>
+           <p data-bm="Pergi ke claude.ai dalam pelayar, atau pasang app Claude. Daftar akaun percuma.">Go to claude.ai in your browser, or install the Claude app. Sign up for a free account.</p>
+           <ol>
+             <li data-bm="Buka claude.ai.">Open claude.ai.</li>
+             <li data-bm="Daftar akaun percuma (e-mel atau Google).">Sign up free (email or Google).</li>
+             <li data-bm="Log masuk.">Sign in.</li>
+           </ol>
+         </div>
+         <div class="step">
+           <span class="n" data-bm="Langkah 2">Step 2</span>
+           <h3 data-bm="Tanya macam bercakap">Ask like you talk</h3>
+           <p data-bm="Tulis macam anda bercakap dengan rakan. Tak perlu command atau keyword khas.">Write the way you talk to a friend. No commands or special keywords needed.</p>
+           <ol>
+             <li data-bm="Tulis soalan atau permintaan.">Type a question or request.</li>
+             <li data-bm="Contoh: 'Tolong ringkaskan e-mel ini dalam 3 poin.'">Example: 'Summarise this email in 3 points.'</li>
+           </ol>
+         </div>
+         <div class="step">
+           <span class="n" data-bm="Langkah 3">Step 3</span>
+           <h3 data-bm="Tampal apa-apa">Paste anything</h3>
+           <p data-bm="Tampal teks, nota mesyuarat, atau muat naik gambar / PDF. Claude akan baca dan uruskan.">Paste text, meeting notes, or upload a photo / PDF. Claude will read and work through it.</p>
+           <ol>
+             <li data-bm="Copy teks atau fail.">Copy text or a file.</li>
+             <li data-bm="Tampal ke dalam ruang mesej.">Paste into the message box.</li>
+           </ol>
+         </div>
+         <div class="step">
+           <span class="n" data-bm="Langkah 4">Step 4</span>
+           <h3 data-bm="Semak dulu, guna kemudian">Check first, use after</h3>
+           <p data-bm="AI boleh silap. Baca, betulkan, baru guna. Jangan percaya bulat-bulat.">AI can be wrong. Read, correct, then use. Don't trust it blindly.</p>
+           <ol>
+             <li data-bm="Baca jawapan.">Read the answer.</li>
+             <li data-bm="Semak fakta penting.">Check important facts.</li>
+           </ol>
+         </div>
+         <div class="step">
+           <span class="n" data-bm="Langkah 5">Step 5</span>
+           <h3 data-bm="Simpan &amp; cipta habit">Save &amp; build a habit</h3>
+           <p data-bm="Simpan prompt kegemaran. Guna 5 minit sehari sampai jadi tabiat.">Save your favourite prompts. Use 5 minutes a day until it becomes a habit.</p>
+           <ol>
+             <li data-bm="Simpan prompt yang berkesan.">Save prompts that work.</li>
+             <li data-bm="Ulang setiap hari.">Repeat daily.</li>
+           </ol>
+         </div>
+       </div>
+
+       <h3 class="sub" data-bm="6 idea untuk cuba hari ini">6 ideas to try today</h3>
+       <div class="tpl-wrap">
+         <div class="tpl">
+           <div class="tpl-head"><h3 data-bm="1. Balas e-mel yang rumit">1. Reply to a tricky email</h3><p data-bm="Tulis balasan yang sopan dan jelas.">Write a polite, clear reply.</p></div>
+           <div class="tpl-body">
+             <pre><code data-bm="Saya menerima e-mel ini: [tampal e-mel]. Tolong tulis balasan yang sopan dalam Bahasa Melayu — terima kasih, jawab soalan mereka, dan nyatakan perkara seterusnya.">I received this email: [paste email]. Please write a polite reply in Malay — thank them, answer their questions, and state the next step.</code></pre>
+           </div>
+         </div>
+         <div class="tpl">
+           <div class="tpl-head"><h3 data-bm="2. Ringkaskan apa-apa">2. Summarise anything</h3><p data-bm="Dokumen panjang → poin utama.">Long document → key points.</p></div>
+           <div class="tpl-body">
+             <pre><code data-bm="Ringkaskan teks ini kepada 5 poin utama, dalam Bahasa Melayu yang mudah: [tampal teks]">Summarise this text into 5 key points, in simple Malay: [paste text]</code></pre>
+           </div>
+         </div>
+         <div class="tpl">
+           <div class="tpl-head"><h3 data-bm="3. Terjemah BM ke BI">3. Translate Malay to English</h3><p data-bm="Dengan pilihan formal atau santai.">Formal or casual — your choice.</p></div>
+           <div class="tpl-body">
+             <pre><code data-bm="Terjemahkan teks Bahasa Melayu ini kepada Bahasa Inggeris. Kekalkan maksud asal. [tampal teks BM]">Translate this Malay text into English. Keep the original meaning. [paste Malay text]</code></pre>
+           </div>
+         </div>
+         <div class="tpl">
+           <div class="tpl-head"><h3 data-bm="4. Rancang menu minggu ini">4. Plan this week's menu</h3><p data-bm="Ikut bajet dan bahan yang ada.">To budget and what's in the kitchen.</p></div>
+           <div class="tpl-body">
+             <pre><code data-bm="Cadangkan menu makan malam 7 hari untuk keluarga 4 orang. Bajet [RM] sehari. Guna bahan tempatan. Senaraikan bahan yang perlu beli.">Suggest a 7-day dinner menu for a family of 4. Budget [RM] per day. Use local ingredients. List what to buy.</code></pre>
+           </div>
+         </div>
+         <div class="tpl">
+           <div class="tpl-head"><h3 data-bm="5. Terangkan sesuatu dengan mudah">5. Explain something simply</h3><p data-bm="Macam untuk budak 12 tahun.">Like you're explaining to a 12-year-old.</p></div>
+           <div class="tpl-body">
+             <pre><code data-bm="Terangkan [konsep, cth: kencing manis] macam saya budak 12 tahun. Guna analogi harian, elak jargon.">Explain [concept, e.g. diabetes] like I'm 12 years old. Use everyday analogies, avoid jargon.</code></pre>
+           </div>
+         </div>
+         <div class="tpl">
+           <div class="tpl-head"><h3 data-bm="6. Draf surat rasmi">6. Draft a formal letter</h3><p data-bm="Surat / notis dalam BM formal.">A letter or notice in formal Malay.</p></div>
+           <div class="tpl-body">
+             <pre><code data-bm="Tulis surat rasmi dalam Bahasa Melayu untuk [tujuan, cth: memohon cuti]. Butiran: [nama, tarikh, jawatan]. Satu muka surat.">Write a formal letter in Malay for [purpose, e.g. applying for leave]. Details: [name, date, position]. One page.</code></pre>
+           </div>
+         </div>
+       </div>
+
+       <div class="guard">
+         <h3 data-bm="Sebelum percaya — semak dulu">Before you trust — check first</h3>
+         <ul>
+           <li><span>🔎</span><span data-bm="Semak fakta, tarikh, nombor dan nama. AI boleh silap.">Check facts, dates, numbers and names. AI can be wrong.</span></li>
+           <li><span>🔒</span><span data-bm="Jangan masukkan data pesakit, pelajar atau rahsia.">Don't enter patient, student or confidential data.</span></li>
+           <li><span>✍️</span><span data-bm="Jangan hantar output mentah — baca dan betulkan dulu.">Never send raw output — read and correct it first.</span></li>
+           <li><span>🩺</span><span data-bm="Untuk soalan perubatan atau kewangan, rujuk profesional.">For medical or financial questions, consult a professional.</span></li>
+         </ul>
+       </div>
+
+       <div class="strip">
+         <div class="col"><h4 data-bm="Cuba sekarang (percuma)">Try it now (free)</h4><p data-bm="Buka claude.ai, daftar, dan mula sembang. Tak perlu kad kredit.">Open claude.ai, sign up, start chatting. No credit card needed.</p></div>
+         <div class="col"><h4 data-bm="Kongsi dengan kawan">Share with a friend</h4><p data-bm="Hantar tutorial ini kepada sesiapa yang baru nak cuba AI.">Send this tutorial to anyone just starting with AI.</p></div>
+       </div>
+
+       <p style="margin-top:20px;">
+         <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=Tutorial%20Claude%20untuk%20kehidupan%20seharian%20—%20percuma%2C%20tak%20perlu%20code%3A%20https%3A%2F%2Fdrkhairisafwan-stack.github.io%2Fknowledge-base%2F%23claude" data-bm="Kongsi tutorial ini di WhatsApp">Share this tutorial on WhatsApp</a>
+       </p>
+     </div>
+   </section>
+
    <!-- Sessions -->
    <section id="sessions">
      <div class="container">
        <div class="head">
-         <h2 id="h-sessions">Live sessions <span class="num">03</span></h2>
-         <p>
-           Short, hands-on sessions on research and practical AI use. Open to
-           clinicians, researchers, and anyone who wants to learn.
-         </p>
+         <h2><span data-bm="Sesi langsung">Live sessions</span> <span class="num">04</span></h2>
+         <p data-bm="Sesi pendek dan praktikal tentang penyelidikan dan penggunaan AI. Terbuka kepada doktor, penyelidik dan sesiapa yang ingin belajar.">Short, hands-on sessions on research and practical AI use. Open to clinicians, researchers, and anyone who wants to learn.</p>
        </div>
        <div class="grid cards">
          <article class="card">
-           <span class="tag">Upcoming</span>
-           <h3>Work ability &amp; nurses (KL/Kelantan)</h3>
-           <p>An applied walk through the Örebro method, with the Kelantan context in view.
-           <time datetime="2026-12">TBA — December 2026</time></p>
-           <div class="btn" style="margin-top:12px">Notify me</div>
+           <span class="tag" data-bm="Akan datang">Upcoming</span>
+           <h3 data-bm="Keupayaan kerja &amp; jururawat (KL/Kelantan)">Work ability &amp; nurses (KL/Kelantan)</h3>
+           <p data-bm="Panduan praktikal kaedah Örebro, dengan konteks Kelantan. <time datetime='2026-12'>Akan diumumkan — Disember 2026</time>">An applied walk through the Örebro method, with the Kelantan context in view. <time datetime="2026-12">TBA — December 2026</time></p>
+           <a class="btn sm" href="#ask" data-topic="session" data-bm="Beritahu saya">Notify me</a>
          </article>
          <article class="card">
-           <span class="tag">TM</span>
-           <h3>AI for public-health research</h3>
-           <p>Practical automation for literature, data, and manuscript workflow. Hands-on
-           with tools I actually use. <time datetime="2026-12">TBA — December 2026</time></p>
-           <div class="btn" style="margin-top:12px">Notify me</div>
+           <span class="tag" data-bm="Akan datang">Upcoming</span>
+           <h3 data-bm="AI untuk penyelidikan kesihatan awam">AI for public-health research</h3>
+           <p data-bm="Automasi praktikal untuk literatur, data dan manuskrip, dengan alat yang saya guna sendiri. <time datetime='2026-12'>Akan diumumkan — Disember 2026</time>">Practical automation for literature, data, and manuscript workflow — with tools I actually use. <time datetime="2026-12">TBA — December 2026</time></p>
+           <a class="btn sm" href="#ask" data-topic="session" data-bm="Beritahu saya">Notify me</a>
          </article>
+       </div>
+     </div>
+   </section>
+
+   <!-- Ask me -->
+   <section id="ask" class="alt">
+     <div class="container">
+       <div class="head">
+         <h2><span data-bm="Tanya saya">Ask me</span> <span class="num">05</span></h2>
+         <p data-bm="Apa-apa — soalan penyelidikan, isu kesihatan awam, templat yang anda perlukan, atau sesi yang anda mahu saya kendalikan. Isi borang dan saya akan balas melalui emel.">Anything — a research question, a public-health problem, a template you want, or a session you'd like me to run. Fill this in and I'll reply by email.</p>
+       </div>
+       <div class="contact">
+         <div class="info">
+           <div class="row"><span class="ico">✉</span><div><strong>Email</strong> <a href="mailto:drkhairisafwan@gmail.com">drkhairisafwan@gmail.com</a></div></div>
+           <div class="row"><span class="ico">📍</span><div><strong data-bm="Pangkalan">Base</strong> <span>Kota Bharu, Kelantan</span></div></div>
+           <div class="row"><span class="ico">🩺</span><div><strong data-bm="Peranan">Role</strong> <span data-bm="Doktor kesihatan awam · calon DrPH, USM">Public-health physician · DrPH candidate, USM</span></div></div>
+           <div class="row"><span class="ico">⏱</span><div><strong data-bm="Balasan">Reply</strong> <span data-bm="Biasanya dalam 2–3 hari bekerja">Usually within 2–3 working days</span></div></div>
+         </div>
+         <form id="contactForm" action="#" method="post">
+           <input name="name" type="text" id="ph-name" data-ph-bm="Nama" placeholder="Name" autocomplete="name" required>
+           <input name="email" type="email" id="ph-email" data-ph-bm="Emel" placeholder="Email" autocomplete="email" required>
+           <select name="topic" id="topic" aria-label="Topic">
+             <option value="research" data-bm="Penyelidikan">Research</option>
+             <option value="public-health" data-bm="Kesihatan awam">Public health</option>
+             <option value="session" data-bm="Jemputan sesi">Session invite</option>
+             <option value="template" data-bm="Permintaan templat">Template request</option>
+             <option value="other" data-bm="Lain-lain">Something else</option>
+           </select>
+           <textarea name="message" id="ph-message" data-ph-bm="Apa yang anda nak tanya?" placeholder="What would you like to ask?" required></textarea>
+           <button class="btn" type="submit" data-bm="Hantar">Send</button>
+         </form>
        </div>
      </div>
    </section>
@@ -227,27 +436,26 @@ Guna Bahasa Melayu formal. Setiap tindakan mesti nyatakan "siapa buat, bila siap
 
  <footer class="ft">
    <div class="ft-grid">
-     <div><p class="ft-h">Khairi Safwan</p><p class="ft-p">Ask me anything — I'll get back to you.</p></div>
-     <div><p class="ft-h">Jelajah</p>
+     <div><p class="ft-h">Khairi Safwan</p><p class="ft-p" data-bm="Tanya apa sahaja — saya akan balas.">Ask me anything — I'll get back to you.</p></div>
+     <div><p class="ft-h" data-bm="Jelajah">Explore</p>
        <ul>
-         <li><a href="#templates">Templates</a></li>
-         <li><a href="#sessions">Sessions</a></li>
-         <li><a href="#ask">Ask me</a></li>
+         <li><a href="#projects" data-bm="Projek">Projects</a></li>
+         <li><a href="#templates" data-bm="Templat AI">AI prompt templates</a></li>
+         <li><a href="#claude" data-bm="Tutorial Claude">Claude tutorial</a></li>
+         <li><a href="#sessions" data-bm="Sesi langsung">Live sessions</a></li>
+         <li><a href="#ask" data-bm="Tanya saya">Ask me</a></li>
        </ul>
      </div>
-     <div><p class="ft-h">Singgah</p>
-       <address><p class="ft-p">Kota Bharu, Kelantan</p></address>
-     </div>
-     <div><p class="ft-h">Ikuti</p>
-       <ul class="ft-p" style="margin-top:-6px">
-         <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
-         <li><a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a></li>
+     <div><p class="ft-h" data-bm="Hubungi">Contact</p>
+       <ul>
+         <li><a href="mailto:drkhairisafwan@gmail.com">drkhairisafwan@gmail.com</a></li>
+         <li><a href="https://instagram.com/khai_safwan" target="_blank" rel="noopener">Instagram</a></li>
        </ul>
      </div>
    </div>
    <p class="ft-base">
      <span>© Khairi Safwan · Kota Bharu, Kelantan</span>
-     <span>Version 1.0</span>
+     <span>Version 2.0</span>
    </p>
  </footer>
 
