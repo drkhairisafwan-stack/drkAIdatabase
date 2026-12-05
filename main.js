@@ -203,7 +203,7 @@ $$(".tpl-body, .tc-body, .idea-body").forEach((box) => {
   box.appendChild(b);
 });
 
-/* ── "Notify me" preselects the Session topic ── */
+/* ── \"Notify me\" preselects the Session topic ── */
 $$("[data-topic]").forEach((a) => a.addEventListener("click", () => { const s = $("#topic"); if (s) s.value = a.dataset.topic; }));
 
 /* ── Mailto form ── */
@@ -219,6 +219,151 @@ if (form) {
   });
 }
 
+/* ── Session completion tracking (localStorage) ── */
+const STORAGE_KEY = "drkaidb_sessions_v1";
+function loadSessions() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+  catch { return {}; }
+}
+function saveSessions(map) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+}
+function markSession(id, done) {
+  const map = loadSessions();
+  map[id] = done;
+  saveSessions(map);
+  const btn = document.querySelector(`.card .card-actions .btn.applied[data-session="${id}"]`);
+  if (btn) {
+    btn.classList.toggle("applied", true);
+    btn.classList.toggle("done", done);
+    btn.textContent = done ? (lang === "EN" ? "Done ✓" : "Selesai ✓") : (lang === "EN" ? "Mark applied" : "Tandakan");
+    btn.setAttribute("aria-pressed", String(done));
+  }
+}
+function initSessionButtons() {
+  const map = loadSessions();
+  $$("article.card[data-session]").forEach((card) => {
+    const id = card.dataset.session;
+    if (!id) return;
+    const actions = card.querySelector(".card-actions");
+    if (!actions) return;
+    /* find the existing "Mark applied" button */
+    let btn = actions.querySelector(".btn.applied");
+    if (!btn) return;
+    btn.dataset.session = id;
+    const done = map[id] === true;
+    btn.classList.toggle("applied", true);
+    btn.classList.toggle("done", done);
+    btn.textContent = done ? (lang === "EN" ? "Done ✓" : "Selesai ✓") : (lang === "EN" ? "Mark applied" : "Tandakan");
+    btn.setAttribute("aria-pressed", String(done));
+    btn.addEventListener("click", () => {
+      const next = !map[id];
+      markSession(id, next);
+    });
+  });
+}
+
+/* ── Site search (client-side) ── */
+(function initSearch() {
+  const input = $("#siteSearch");
+  const hint = $("#searchHint");
+  if (!input) return;
+
+  // Build search index from page content (templates, ideas, capabilities, steps, resources, FAQ)
+  const index = [];
+  $$(".template-card, .idea, .capability, .step, .resource, .faq-item").forEach((el) => {
+    const text = el.textContent.trim().toLowerCase();
+    if (text.length > 10) {
+      index.push({ el, text });
+    }
+  });
+
+  let debounceTimer;
+  input.addEventListener("input", () => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+      const q = input.value.trim().toLowerCase();
+      let visible = 0;
+      index.forEach(({ el, text }) => {
+        const match = !q || text.includes(q);
+        el.style.display = match ? "" : "none";
+        if (match) visible++;
+      });
+      if (hint) {
+        hint.textContent = q
+          ? (lang === "EN" ? `${visible} result${visible !== 1 ? "s" : ""}` : `${visible} hasil`)
+          : (lang === "EN" ? "Type to filter templates, ideas, guides" : "Ketik untuk menapis templat, idea, panduan");
+      }
+    }, 120);
+  });
+
+  // Update hint on language change
+  const origApply = applyLang;
+  applyLang = function(next) {
+    origApply(next);
+    if (input && !input.value) {
+      hint.textContent = next === "EN" ? "Type to filter templates, ideas, guides" : "Ketik untuk menapis templat, idea, panduan";
+    }
+  };
+})();
+
+/* ── FAQ accordion ── */
+(function initFAQ() {
+  $$(".faq-q").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!expanded));
+      const panel = document.getElementById(btn.getAttribute("aria-controls"));
+      if (panel) {
+        panel.classList.toggle("open", !expanded);
+      }
+    });
+  });
+})();
+
+/* ── Reading progress bar ── */
+(function initReadProgress() {
+  const bar = $("#read-progress");
+  if (!bar) return;
+  let ticking = false;
+  function onScrollProgress() {
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const scrolled = window.scrollY;
+    bar.style.width = docH > 0 ? `${(scrolled / docH) * 100}%` : "0%";
+    ticking = false;
+  }
+  window.addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(onScrollProgress); ticking = true; } });
+  onScrollProgress(); // initial
+})();
+
+/* ── Back to top button ── */
+const backBtn = $(".back-to-top");
+if (backBtn) {
+  const THRESHOLD = 300;
+  let ticking = false;
+  function onScrollBack() {
+    const y = window.scrollY;
+    backBtn.hidden = y < THRESHOLD;
+    ticking = false;
+  }
+  window.addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(onScrollBack); ticking = true; } });
+  backBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+/* ── Update copy button text on language change ── */
+const origApplyLang = applyLang;
+applyLang = function(next) {
+  origApplyLang(next);
+  /* update session buttons text */
+  $$(".card-actions .btn[data-session]").forEach((btn) => {
+    const done = btn.classList.contains("done");
+    btn.textContent = done ? (next === "EN" ? "Done ✓" : "Selesai ✓") : (next === "EN" ? "Mark applied" : "Tandakan");
+  });
+};
+
 applyLang("EN");
 onScroll();
+initSessionButtons();
 })();

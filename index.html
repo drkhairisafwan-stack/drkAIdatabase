@@ -12,6 +12,7 @@
  <link rel="stylesheet" href="shared.css">
 </head>
 <body>
+ <div id="read-progress" aria-hidden="true"></div>
  <a class="skip-link" href="#main">Skip to content</a>
 
  <header class="top" role="banner">
@@ -75,6 +76,7 @@
        </div>
 
        <a href="#claude-code" data-bm="Claude Code">Claude Code</a>
+       <a href="#resources" data-bm="Sumber & alat">Resources</a>
        <a href="#ask" data-bm="Tanya saya">Ask Me</a>
      </nav>
      <div class="tools">
@@ -138,6 +140,13 @@
          <p class="kicker" data-bm="Salin, isi, paste ke ChatGPT atau Claude — siap guna">Copy, fill, paste into ChatGPT or Claude — ready to use</p>
          <p data-bm="Templat salin-tanam untuk kerja pejabat yang berulang — surat jemputan, laporan mingguan, minit mesyuarat. Isi [kurungan], paste ke ChatGPT atau Claude, semak sebelum hantar.">Copy-paste prompts for recurring office work — invitation letters, weekly reports, meeting minutes. Fill the [brackets], paste into ChatGPT or Claude, then review before sending.</p>
        </div>
+
+       <!-- Site search -->
+       <div class="search-wrap" role="search" aria-label="Search templates">
+         <span class="ico" aria-hidden="true">🔍</span>
+         <input type="search" id="siteSearch" placeholder="Search templates, ideas, guides..." aria-label="Search" autocomplete="off">
+       </div>
+       <p class="search-hint" id="searchHint" data-bm="Ketik untuk menapis templat, idea, panduan">Type to filter templates, ideas, guides</p>
 
        <!-- Featured template cards -->
        <div class="grid templates-grid" role="list">
@@ -507,17 +516,23 @@ Guna Bahasa Melayu formal. Setiap tindakan mesti nyatakan "siapa buat, bila siap
          <p data-bm="Sesi pendek dan praktikal tentang penyelidikan dan penggunaan AI. Terbuka kepada doktor, penyelidik dan sesiapa yang ingin belajar.">Short, hands-on sessions on research and practical AI use. Open to clinicians, researchers, and anyone who wants to learn.</p>
        </div>
        <div class="grid cards">
-         <article class="card">
+         <article class="card" data-session="orebro-nurses-2026">
            <span class="tag" data-bm="Akan datang">Upcoming</span>
            <h3 data-bm="Keupayaan kerja & jururawat (KL/Kelantan)">Work ability & nurses (KL/Kelantan)</h3>
            <p data-bm="Panduan praktikal kaedah Örebro, dengan konteks Kelantan. <time datetime='2026-12'>Akan diumumkan — Disember 2026</time>">An applied walk through the Örebro method, with the Kelantan context in view. <time datetime="2026-12">TBA — December 2026</time></p>
-           <a class="btn sm" href="#ask" data-topic="session" data-bm="Beritahu saya">Notify me</a>
+           <div class="card-actions">
+             <a class="btn sm" href="#ask" data-topic="session" data-bm="Beritahu saya">Notify me</a>
+             <button class="btn sm applied" type="button" data-bm="Tandakan guna" aria-pressed="false">Mark applied</button>
+           </div>
          </article>
-         <article class="card">
+         <article class="card" data-session="ai-public-health-research-2026">
            <span class="tag" data-bm="Akan datang">Upcoming</span>
            <h3 data-bm="AI untuk penyelidikan kesihatan awam">AI for public-health research</h3>
            <p data-bm="Automasi praktikal untuk literatur, data dan manuskrip, dengan alat yang saya guna sendiri. <time datetime='2026-12'>Akan diumumkan — Disember 2026</time>">Practical automation for literature, data, and manuscript workflow — with tools I actually use. <time datetime="2026-12">TBA — December 2026</time></p>
-           <a class="btn sm" href="#ask" data-topic="session" data-bm="Beritahu saya">Notify me</a>
+           <div class="card-actions">
+             <a class="btn sm" href="#ask" data-topic="session" data-bm="Beritahu saya">Notify me</a>
+             <button class="btn sm applied" type="button" data-bm="Tandakan guna" aria-pressed="false">Mark applied</button>
+           </div>
          </article>
        </div>
        <p style="text-align:center; margin-top:24px; color:var(--muted); font-size:14px;" data-bm="Sesi lampau dan rekod akan disenaraikan di sini.">Past sessions and recordings will be listed here.</p>
@@ -552,13 +567,120 @@ Guna Bahasa Melayu formal. Setiap tindakan mesti nyatakan "siapa buat, bila siap
            <textarea name="message" id="ph-message" data-ph-bm="Apa yang anda nak tanya?" placeholder="What would you like to ask?" required></textarea>
            <button class="btn" type="submit" data-bm="Hantar">Send</button>
          </form>
-       </div>
-     </div>
-   </section>
- </main>
+         </div>
+         </div>
+         </section>
 
- <footer class="ft" role="contentinfo">
-   <div class="ft-grid">
+         <!-- Resources Section - 05 -->
+         <section id="resources" aria-labelledby="resources-title">
+         <div class="container">
+          <div class="head">
+            <h2 id="resources-title"><span data-bm="Sumber & alat">Resources &amp; tools</span> <span class="num">05</span></h2>
+            <p class="kicker" data-bm=\"Alat yang saya guna dan rujuk\">What I use and point to</p>
+            <p data-bm=\"Koleksi alat, laman, dan panduan untuk penyelidikan, tulisan, dan AI praktikal — semuanya percuma atau ada tier percuma.\">A curated set of tools, sites, and guides for research, writing, and practical AI — all free or with a free tier.</p>
+          </div>
+          <div class="grid resources-grid" role="list">
+            <article class="resource" role="listitem">
+              <div class="r-icon">📚</div>
+              <div class="r-body">
+                <h4 data-bm=\"Literatur & rujukan\">Literature &amp; reference</h4>
+                <p data-bm=\"OpenAlex, Semantic Scholar, PubMed — cari kertas tanpa paywall.\">OpenAlex, Semantic Scholar, PubMed — find papers without paywalls.</p>
+                <a class="r-link" href="https://openalex.org" target="_blank" rel="noopener" data-bm=\"Buka OpenAlex\">Open OpenAlex</a>
+                <a class="r-link" href="https://www.semanticscholar.org" target="_blank" rel="noopener" data-bm=\"Buka Semantic Scholar\">Open Semantic Scholar</a>
+                <a class="r-link" href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener" data-bm=\"Buka PubMed\">Open PubMed</a>
+              </div>
+            </article>
+            <article class="resource" role="listitem">
+              <div class="r-icon">🤖</div>
+              <div class="r-body">
+                <h4 data-bm=\"AI harian\">Everyday AI</h4>
+                <p data-bm=\"Claude.ai, ChatGPT, Perplexity — untuk tulis, ringkas, terjemah, rancang.\">Claude.ai, ChatGPT, Perplexity — for writing, summarising, translating, planning.</p>
+                <a class="r-link" href="https://claude.ai" target="_blank" rel="noopener" data-bm=\"Buka Claude\">Open Claude</a>
+                <a class="r-link" href="https://chat.openai.com" target="_blank" rel="noopener" data-bm=\"Buka ChatGPT\">Open ChatGPT</a>
+                <a class="r-link" href="https://www.perplexity.ai" target="_blank" rel="noopener" data-bm=\"Buka Perplexity\">Open Perplexity</a>
+              </div>
+            </article>
+            <article class="resource" role="listitem">
+              <div class="r-icon">🛠️</div>
+              <div class="r-body">
+                <h4 data-bm=\"Penulisan & nota\">Writing &amp; notes</h4>
+                <p data-bm=\"Obsidian, Notion, Google Docs, Grammarly — tulis dan semak.\">Obsidian, Notion, Google Docs, Grammarly — write and check.</p>
+                <a class="r-link" href="https://obsidian.md" target="_blank" rel="noopener" data-bm=\"Buka Obsidian\">Open Obsidian</a>
+                <a class="r-link" href="https://www.notion.so" target="_blank" rel="noopener" data-bm=\"Buka Notion\">Open Notion</a>
+                <a class="r-link" href="https://www.grammarly.com" target="_blank" rel="noopener" data-bm=\"Buka Grammarly\">Open Grammarly</a>
+              </div>
+            </article>
+            <article class="resource" role="listitem">
+              <div class="r-icon">📊</div>
+              <div class="r-body">
+                <h4 data-bm=\"Statistik & data\">Stats &amp; data</h4>
+                <p data-bm=\"R, jamovi, JASP, Google Sheets — analisis percuma.\">R, jamovi, JASP, Google Sheets — free analysis.</p>
+                <a class="r-link" href="https://www.r-project.org" target="_blank" rel="noopener" data-bm=\"Buka R\">Open R</a>
+                <a class="r-link" href="https://www.jamovi.org" target="_blank" rel="noopener" data-bm=\"Buka jamovi\">Open jamovi</a>
+                <a class="r-link" href="https://jasp-stats.org" target="_blank" rel="noopener" data-bm=\"Buka JASP\">Open JASP</a>
+              </div>
+            </article>
+            <article class="resource" role="listitem">
+              <div class="r-icon">🎓</div>
+              <div class="r-body">
+                <h4 data-bm=\"Belajar AI\">Learn AI</h4>
+                <p data-bm=\"Nick Saraev (Claude Code), AI Explained, Andrej Karpathy — YouTube.\">Nick Saraev (Claude Code), AI Explained, Andrej Karpathy — YouTube.</p>
+                <a class="r-link" href="https://www.youtube.com/@NickSaraev" target="_blank" rel="noopener" data-bm=\"Nick Saraev\">Nick Saraev</a>
+                <a class="r-link" href="https://www.youtube.com/@AIExplainedOfficial" target="_blank" rel="noopener" data-bm=\"AI Explained\">AI Explained</a>
+                <a class="r-link" href="https://www.youtube.com/@AndrejKarpathy" target="_blank" rel="noopener" data-bm=\"Andrej Karpathy\">Andrej Karpathy</a>
+              </div>
+            </article>
+            <article class="resource" role="listitem">
+              <div class="r-icon">☕</div>
+              <div class="r-body">
+                <h4 data-bm=\"Kafe & komuniti\">Café &amp; community</h4>
+                <p data-bm=\"Crema by Kupi Sejuk, Kopi Loka, Kopi Van Kuning — tempat kerja &amp; jumpa.\">Crema by Kupi Sejuk, Kopi Loka, Kopi Van Kuning — work spots &amp; meet-ups.</p>
+                <a class="r-link" href="https://instagram.com/crema.kupisejuk" target="_blank" rel="noopener" data-bm=\"Crema by Kupi Sejuk\">Crema by Kupi Sejuk</a>
+                <a class="r-link" href="https://instagram.com/kopiloka.kbr" target="_blank" rel="noopener" data-bm=\"Kopi Loka\">Kopi Loka</a>
+                <a class="r-link" href="https://instagram.com/kopivankuning" target="_blank" rel="noopener" data-bm=\"Kopi Van Kuning\">Kopi Van Kuning</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- FAQ accordion -->
+          <div class="faq-wrap">
+            <h3 class="sub" data-bm=\"Soalan biasa\">Common questions</h3>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false" aria-controls="faq1"><span data-bm=\"Apakah laman ini?\">What is this site?</span><span class="q-arrow">▾</span></button>
+              <div class="faq-a" id="faq1" data-bm=\"Laman pengetahuan peribadi Dr Khairi Safwan — templat prompt AI percuma, tutorial Claude untuk kehidupan seharian, panduan Claude Code lanjutan, sesi praktikal, dan sumber rujukan. Semua kandungan BM dan EN.\">Dr Khairi Safwan's personal knowledge base — free AI prompt templates, a Claude tutorial for everyday life, an advanced Claude Code guide, practical sessions, and curated resources. Fully bilingual (BM/EN).</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false" aria-controls="faq2"><span data-bm=\"Adakah percuma?\">Is everything free?</span><span class="q-arrow">▾</span></button>
+              <div class="faq-a" id="faq2" data-bm=\"Ya. Templat, tutorial, dan rujukan percuma. Bahagian Claude Code memerlukan langganan berbayar (sekitar USD 20/bln) — dilabelkan jelas. Tiada afiliasi atau komisen.\">Yes. All templates, tutorials, and resource links are free. The Claude Code section needs a paid plan (~US$20/mo) — clearly marked. No affiliate links or commissions.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false" aria-controls="faq3"><span data-bm=\"Bagaimana guna templat?\">How do I use the templates?</span><span class="q-arrow">▾</span></button>
+              <div class="faq-a" id="faq3" data-bm=\"Tekan butang 'Salin' pada templat mana-mana, paste ke ChatGPT atau Claude, isi [kurungan] dengan butiran anda, jana, lalu semak sebelum guna. Jangan hantar output AI mentah.\">Click 'Copy' on any template, paste into ChatGPT or Claude, fill in the [brackets], generate, then review before using. Never send raw AI output.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false" aria-controls="faq4"><span data-bm=\"Bolehkah saya kongsi laman ini?\">Can I share this site?</span><span class="q-arrow">▾</span></button>
+              <div class="faq-a" id="faq4" data-bm=\"Boleh. Kongsi URL: https://drkhairisafwan-stack.github.io/drkAIdatabase/ — tiada sekatan.\">Please do. Share the URL: https://drkhairisafwan-stack.github.io/drkAIdatabase/ — no restrictions.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false" aria-controls="faq5"><span data-bm=\"Saya ada soalan penyelidikan / kesihatan awam. Bolehkah saya tanya?\">I have a research / public-health question. Can I ask?</span><span class="q-arrow">▾</span></button>
+              <div class="faq-a" id="faq5" data-bm=\"Tentu. Gunakan borang 'Tanya saya' (Bahagian 04) atau emel terus ke drkhairisafwan@gmail.com. Saya balas biasanya dalam 2–3 hari bekerja.\">Absolutely. Use the 'Ask me' form (Section 04) or email drkhairisafwan@gmail.com directly. I usually reply within 2–3 working days.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false" aria-controls="faq6"><span data-bm=\"Apakah Crema by Kupi Sejuk?\">What is Crema by Kupi Sejuk?</span><span class="q-arrow">▾</span></button>
+              <div class="faq-a" id="faq6" data-bm=\"Kafe di Kota Bharu yang dikendalikan bersama isteri, Hanani. Dibuka harian kecuali Jumaat, 12.30 petang – 10 malam. Lot 704 Jalan Dusun Muda. Google 4.6/5.\">A café in Kota Bharu, co-run with my wife Hanani. Open daily except Friday, 12:30 PM – 10 PM. Lot 704 Jalan Dusun Muda. Google 4.6/5.</div>
+            </div>
+          </div>
+         </div>
+         </section>
+         </main>
+
+         <!-- Back to top button -->
+         <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" hidden>
+         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+         </button>
+
+         <footer class="ft" role="contentinfo">
+         <div class="ft-grid">
      <div><p class="ft-h">Khairi Safwan</p><p class="ft-p" data-bm="Tanya apa sahaja — saya akan balas.">Ask me anything — I'll get back to you.</p></div>
      <div><p class="ft-h" data-bm="Jelajah">Explore</p>
        <ul>
@@ -566,6 +688,7 @@ Guna Bahasa Melayu formal. Setiap tindakan mesti nyatakan "siapa buat, bila siap
          <li><a href="#claude" data-bm="Tutorial Claude">Claude tutorial</a></li>
         <li><a href="#claude-code" data-bm="Claude Code (lanjutan)">Claude Code (advanced)</a></li>
          <li><a href="#sessions" data-bm="Sesi praktikal">Practical sessions</a></li>
+         <li><a href="#resources" data-bm="Sumber & alat">Resources &amp; tools</a></li>
          <li><a href="#ask" data-bm="Tanya saya">Ask me</a></li>
        </ul>
      </div>
@@ -578,7 +701,7 @@ Guna Bahasa Melayu formal. Setiap tindakan mesti nyatakan "siapa buat, bila siap
    </div>
    <p class="ft-base">
      <span>© Khairi Safwan · Kota Bharu, Kelantan</span>
-     <span>Version 3.0 · <a href="https://github.com/drkhairisafwan-stack/drkAIdatabase" target="_blank" rel="noopener">drkAIdatabase</a></span>
+     <span>Version 3.1 · <a href="https://github.com/drkhairisafwan-stack/drkAIdatabase" target="_blank" rel="noopener">drkAIdatabase</a></span>
    </p>
  </footer>
 
