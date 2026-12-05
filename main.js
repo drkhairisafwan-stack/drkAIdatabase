@@ -1,4 +1,4 @@
-/* Khairi Safwan · personal site · v3.1 with Apple Mega Dropdown & Three.js 3D */
+/* Khairi Safwan · personal site · v3.2 Apple mega dropdown + hero pass physics */
 (function () {
 "use strict";
 const $ = (s, r = document) => r.querySelector(s);
@@ -42,115 +42,130 @@ if (navBtn && nav) {
   });
 }
 
-/* ── Three.js 3D Interactive Hero Background ── */
-const canvas = $("#hero-canvas");
-if (canvas && typeof THREE !== "undefined") {
-  const hero = canvas.parentElement;
-  const size = () => ({ w: hero.clientWidth || window.innerWidth, h: hero.clientHeight || 600 });
-  let { w: W, h: H } = size();
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(60, W / H, 0.1, 1000);
-  camera.position.z = W < 700 ? 10 : 7;
-
-  const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-  renderer.setSize(W, H, false);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-  // Lighting
-  const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
-  scene.add(ambientLight);
-
-  const pointLight = new THREE.PointLight(0xe3a75b, 3, 50);
-  pointLight.position.set(5, 5, 5);
-  scene.add(pointLight);
-
-  const pointLight2 = new THREE.PointLight(0xf3e3c8, 2, 50);
-  pointLight2.position.set(-5, -5, 3);
-  scene.add(pointLight2);
-
-  // 3D Objects: TorusKnot (gold) and Icosahedron (wireframe)
-  const group = new THREE.Group();
-
-  const torusGeo = new THREE.TorusKnotGeometry(1.1, 0.32, 160, 24);
-  const torusMat = new THREE.MeshStandardMaterial({
-    color: 0xe3a75b,
-    roughness: 0.3,
-    metalness: 0.8,
-  });
-  const torusMesh = new THREE.Mesh(torusGeo, torusMat);
-  torusMesh.position.set(W < 700 ? 0 : 4.2, W < 700 ? 3 : 1.6, -2);
-  group.add(torusMesh);
-
-  const icoGeo = new THREE.IcosahedronGeometry(0.9, 1);
-  const icoMat = new THREE.MeshStandardMaterial({
-    color: 0xf3e3c8,
-    wireframe: true,
-    roughness: 0.2,
-  });
-  const icoMesh = new THREE.Mesh(icoGeo, icoMat);
-  icoMesh.position.set(W < 700 ? 0 : 5.2, -2.2, -1);
-  group.add(icoMesh);
-
-  scene.add(group);
-
-  // Floating particles
-  const particlesGeo = new THREE.BufferGeometry();
-  const particlesCount = 80;
-  const posArray = new Float32Array(particlesCount * 3);
-  for(let i = 0; i < particlesCount * 3; i++) {
-    posArray[i] = (Math.random() - 0.5) * 15;
-  }
-  particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-  const particlesMat = new THREE.PointsMaterial({
-    size: 0.05,
-    color: 0xe3a75b,
-    transparent: true,
-    opacity: 0.6,
-  });
-  const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
-  scene.add(particlesMesh);
-
-  // Mouse interaction
-  let mouseX = 0, mouseY = 0;
-  let targetX = 0, targetY = 0;
-  window.addEventListener('mousemove', (e) => {
-    mouseX = (e.clientX - window.innerWidth / 2) / (window.innerWidth / 2);
-    mouseY = (e.clientY - window.innerHeight / 2) / (window.innerHeight / 2);
-  });
-
-  // Animation Loop
-  let clock = new THREE.Clock();
+/* ── Hero pass: gold strap on a Verlet rope. Drag the card, let go, it swings back.
+   Canvas 2D + ~100 lines of physics, no libraries (technique studied from a motion-site teardown).
+   Layers: canvas (rope) sits under the text; the card is a normal DOM element moved by transform,
+   so text stays selectable, translated by the BM toggle and readable by screen readers. ── */
+(function pass() {
+  const canvas = $("#hero-canvas"), wrap = $(".pass-wrap"), card = $(".hero-img"), hint = $(".pass-hint");
+  if (!canvas || !wrap || !card) return;
+  const hero = canvas.parentElement, ctx = canvas.getContext("2d");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let visible = true;
-  new IntersectionObserver((en) => { visible = en[0].isIntersecting; }).observe(hero);
-  function animate() {
-    requestAnimationFrame(animate);
-    if (!visible) return;
-    const elapsedTime = clock.getElapsedTime();
+  const N = 14, GRAV = 2200, STEP = 1 / 120, DAMP = 0.9935, ITER = 24;
+  let W = 0, H = 0, dpr = 1, ax = 0, ay = 0, L = 96, rx = 0, ry = 0, seg = 0;
+  let pts = [], angle = 0, angV = 0, dragging = false, ptr = -1, gx = 0, gy = 0, tvx = 0, tvy = 0;
+  let visible = true, last = 0, acc = 0, calm = 0, raf = 0, nudged = false;
 
-    targetX += (mouseX - targetX) * 0.05;
-    targetY += (mouseY - targetY) * 0.05;
-
-    group.rotation.y = elapsedTime * 0.2 + targetX * 0.5;
-    group.rotation.x = elapsedTime * 0.15 + targetY * 0.5;
-
-    torusMesh.rotation.z = elapsedTime * 0.1;
-    icoMesh.rotation.y = -elapsedTime * 0.2;
-
-    particlesMesh.rotation.y = elapsedTime * 0.05;
-
-    renderer.render(scene, camera);
+  function measure() {
+    const hr = hero.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = hr.width; H = hr.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    L = parseFloat(getComputedStyle(wrap).paddingTop) || 96;
+    ax = wr.left - hr.left + wr.width / 2; ay = wr.top - hr.top;   // strap anchor (top of the wrap)
+    rx = ax; ry = ay + L;                                           // where the card's top-centre rests
+    seg = L / (N - 1);
+    pts = Array.from({ length: N }, (_, i) => ({ x: ax, y: ay + seg * i, px: ax, py: ay + seg * i }));
+    angle = angV = 0;
+    if (!reduce && !nudged) { nudged = true; for (let i = 4; i < N; i++) pts[i].px -= 1.6 * (i / N); }   // one gentle swing-in
+    render(); wake();
   }
-  if (reduce) { renderer.render(scene, camera); } else { animate(); }
 
-  // Resize handler
-  window.addEventListener('resize', () => {
-    ({ w: W, h: H } = size());
-    camera.aspect = W / H;
-    camera.updateProjectionMatrix();
-    renderer.setSize(W, H, false);
-  });
-}
+  function step(dt) {
+    for (let i = 1; i < N; i++) {
+      if (dragging && i === N - 1) continue;
+      const p = pts[i], vx = (p.x - p.px) * DAMP, vy = (p.y - p.py) * DAMP;
+      p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + GRAV * dt * dt;
+    }
+    for (let k = 0; k < ITER; k++) {
+      for (let i = 0; i < N - 1; i++) {
+        const a = pts[i], b = pts[i + 1];
+        const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.001, s = (d - seg) / d;
+        const wa = i === 0 ? 0 : 1, wb = dragging && i + 1 === N - 1 ? 0 : 1, w = wa + wb;
+        if (!w) continue;
+        a.x += dx * s * (wa / w); a.y += dy * s * (wa / w);
+        b.x -= dx * s * (wb / w); b.y -= dy * s * (wb / w);
+      }
+    }
+    const e = pts[N - 1], q = pts[N - 5];                       // angle from the last 4 segments: smoother than one
+    const target = Math.max(-1, Math.min(1, Math.atan2(-(e.x - q.x), e.y - q.y)));
+    angV += ((target - angle) * 140 - angV * 18) * dt; angle += angV * dt;   // card lags the strap a little
+  }
+
+  function stroke(path, style, width, dash, ox, oy) {
+    ctx.save(); ctx.translate(ox || 0, oy || 0); ctx.beginPath(); path(); ctx.strokeStyle = style; ctx.lineWidth = width;
+    ctx.setLineDash(dash || []); ctx.lineJoin = "round"; ctx.stroke(); ctx.restore();
+  }
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+    const path = () => {
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < N - 1; i++) ctx.quadraticCurveTo(pts[i].x, pts[i].y, (pts[i].x + pts[i + 1].x) / 2, (pts[i].y + pts[i + 1].y) / 2);
+      ctx.lineTo(pts[N - 1].x, pts[N - 1].y);
+    };
+    stroke(path, "rgba(0,0,0,.35)", 14, null, 3, 4);        // drop shadow
+    stroke(path, "#E3A75B", 12);                             // strap
+    stroke(path, "rgba(29,27,24,.55)", 1.4, [7, 6]);         // stitching
+    const e = pts[N - 1];
+    card.style.transform = `translate3d(${(e.x - rx).toFixed(2)}px,${(e.y - ry).toFixed(2)}px,0) rotate(${angle.toFixed(4)}rad)`;
+  }
+
+  function frame(t) {
+    raf = 0;
+    if (!visible || document.hidden) return;
+    const dt = Math.min(0.05, last ? (t - last) / 1000 : 0.016); last = t; acc += dt;
+    if (dragging) { tvx *= 0.85; tvy *= 0.85; }
+    while (acc >= STEP) { step(STEP); acc -= STEP; }
+    render();
+    const e = pts[N - 1], m = Math.abs(e.x - e.px) + Math.abs(e.y - e.py);
+    calm = !dragging && m < 0.05 && Math.abs(angV) < 0.05 ? calm + 1 : 0;
+    if (calm > 45) { last = 0; return; }                      // asleep until the next touch
+    raf = requestAnimationFrame(frame);
+  }
+  function wake() { calm = 0; last = 0; if (!reduce && !raf && visible && !document.hidden) raf = requestAnimationFrame(frame); }
+
+  function toHero(e) { const r = hero.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  function down(e) {
+    if (e.button > 0) return;
+    const p = toHero(e), t = pts[N - 1];
+    dragging = true; ptr = e.pointerId; gx = p.x - t.x; gy = p.y - t.y; tvx = tvy = 0;
+    try { card.setPointerCapture(ptr); } catch (_) {}
+    if (e.pointerType === "mouse") e.preventDefault();
+    card.classList.add("is-grab"); if (hint) hint.classList.add("gone"); wake();
+  }
+  function move(e) {
+    if (!dragging || e.pointerId !== ptr) return;
+    const p = toHero(e), t = pts[N - 1];
+    let x = p.x - gx - ax, y = p.y - gy - ay;
+    y = Math.max(y, L * 0.1);
+    const d = Math.hypot(x, y), max = L * 0.985;
+    if (d > max) { x *= max / d; y *= max / d; }
+    tvx = (ax + x - t.x) * 0.4; tvy = (ay + y - t.y) * 0.4;
+    t.x = ax + x; t.y = ay + y; t.px = t.x; t.py = t.y; wake();
+  }
+  function up(e) {
+    if (!dragging || (e && e.pointerId !== ptr)) return;
+    dragging = false; ptr = -1; card.classList.remove("is-grab");
+    const t = pts[N - 1], c = (v) => Math.max(-6, Math.min(6, v));
+    t.px = t.x - c(tvx); t.py = t.y - c(tvy); wake();           // keep the throw
+  }
+
+  function remeasure() {
+    const hr = hero.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+    if (Math.abs(hr.width - W) > 1 || Math.abs(hr.height - H) > 1 || Math.abs(wr.left - hr.left + wr.width / 2 - ax) > 1 || Math.abs(wr.top - hr.top - ay) > 1) measure();
+  }
+  measure();
+  if (reduce) { if (hint) hint.hidden = true; return; }       // static strap + card, no interaction
+  card.addEventListener("pointerdown", down);
+  card.addEventListener("pointermove", move);
+  card.addEventListener("pointerup", up);
+  card.addEventListener("pointercancel", up);
+  new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) wake(); }).observe(hero);
+  document.addEventListener("visibilitychange", wake);
+  if (window.ResizeObserver) new ResizeObserver(remeasure).observe(hero); else window.addEventListener("resize", remeasure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+})();
 
 /* ── Language toggle: every [data-bm] holds the BM text; EN is captured from the HTML ── */
 let lang = "EN";

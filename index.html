@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
  <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
  <title>Dr Khairi Safwan — AI & Public Health Resources</title>
  <meta name="description" content="Dr Khairi Safwan — public-health physician and DrPH candidate (USM). Free AI prompt templates for office work, Claude tutorial for everyday life, and practical research sessions.">
  <meta name="theme-color" content="#1d1b18">
@@ -10,8 +10,6 @@
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Montserrat:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
  <link rel="stylesheet" href="shared.css">
- <!-- Three.js for 3D interactive elements -->
- <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
  <a class="skip-link" href="#main">Skip to content</a>
@@ -89,7 +87,7 @@
  </header>
 
  <main id="main">
-   <!-- Hero with Three.js 3D Canvas Background -->
+   <!-- Hero: profile pass on a gold strap (Canvas 2D rope + drag physics, see main.js) -->
    <section class="hero" id="top" aria-labelledby="hero-title">
      <canvas id="hero-canvas"></canvas>
      <div class="container">
@@ -105,7 +103,9 @@
            <a class="btn ghost" href="#templates" data-bm="Lihat templat">Browse Templates</a>
          </div>
        </div>
+       <div class="pass-wrap">
        <aside class="hero-img" aria-label="About Khairi">
+         <i class="pc-clip" aria-hidden="true"></i>
          <div class="pc-mark">KS</div>
          <p class="pc-name">Dr Khairi Safwan</p>
          <p class="pc-title" data-bm="Doktor kesihatan awam · calon DrPH">Public-health physician · DrPH candidate</p>
@@ -115,6 +115,8 @@
            <li><span class="ic">☕</span><span data-bm="<b>Pengasas bersama</b> — Crema by Kupi Sejuk"><b>Co-founder</b> — Crema by Kupi Sejuk</span></li>
          </ul>
        </aside>
+       <p class="pass-hint" data-bm="Seret kad ini" aria-hidden="true">Drag the pass</p>
+       </div>
      </div>
    </section>
 
