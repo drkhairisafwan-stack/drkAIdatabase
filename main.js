@@ -271,7 +271,7 @@ function initSessionButtons() {
 
   // Build search index from page content (templates, ideas, capabilities, steps, resources, FAQ)
   const index = [];
-  $$(".template-card, .idea, .capability, .step, .resource, .faq-item").forEach((el) => {
+  $$(".template-card, .idea, .capability, .step, .resource, .faq-item, .micro-card").forEach((el) => {
     const text = el.textContent.trim().toLowerCase();
     if (text.length > 10) {
       index.push({ el, text });
@@ -363,7 +363,203 @@ applyLang = function(next) {
   });
 };
 
+/* ── Micro-interactions lab (02d) ── */
+function initMicroInteractions() {
+  // 1. Toggle squash
+  document.querySelectorAll('.sq-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-checked') === 'true';
+      btn.setAttribute('aria-checked', String(!on));
+      btn.classList.remove('squash');
+      // restart animation
+      void btn.offsetWidth;
+      btn.classList.add('squash');
+      setTimeout(() => btn.classList.remove('squash'), 180);
+    });
+  });
+
+  // 2. Hold to confirm
+  document.querySelectorAll('.hold-btn').forEach(btn => {
+    const fill = btn.querySelector('.hold-fill');
+    const text = btn.querySelector('.hold-text');
+    let prog = 0, raf = null, holding = false, done = false;
+    const label = () => (lang === 'EN' ? 'Hold to confirm' : 'Tahan untuk sahkan');
+    const doneLabel = () => (lang === 'EN' ? 'Confirmed ✓' : 'Disahkan ✓');
+    function setProg(p){ prog = Math.max(0, Math.min(100, p)); fill.style.width = prog + '%'; }
+    function tick(){
+      if (!holding || done) return;
+      setProg(prog + 2.4); // ~0.7s
+      if (prog >= 100){ done = true; holding = false; btn.classList.add('done'); text.textContent = doneLabel(); return; }
+      raf = requestAnimationFrame(tick);
+    }
+    function start(e){ if (done) { done=false; btn.classList.remove('done'); setProg(0); text.textContent = label(); } holding = true; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
+    function end(){ holding = false; cancelAnimationFrame(raf); if (!done && prog > 0){ const decay = () => { if (holding || done) return; setProg(prog - 4); if (prog > 0) requestAnimationFrame(decay); }; requestAnimationFrame(decay); } }
+    btn.addEventListener('pointerdown', start);
+    btn.addEventListener('pointerup', end);
+    btn.addEventListener('pointerleave', end);
+    btn.addEventListener('pointercancel', end);
+    btn.addEventListener('keydown', (e)=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); start(e);} });
+    btn.addEventListener('keyup', (e)=>{ if(e.key===' '||e.key==='Enter'){ end(); } });
+  });
+
+  // 3. Magnetic button
+  document.querySelectorAll('.mag-btn').forEach(btn => {
+    const strength = 18;
+    btn.addEventListener('pointermove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - (r.left + r.width/2);
+      const y = e.clientY - (r.top + r.height/2);
+      btn.style.transform = `translate(${x/strength*4}px, ${y/strength*4}px)`;
+    });
+    btn.addEventListener('pointerleave', () => { btn.style.transform = 'translate(0,0)'; });
+  });
+
+  // 4. Tab pill glide
+  document.querySelectorAll('.pill-tabs').forEach(group => {
+    const tabs = Array.from(group.querySelectorAll('.pill-tab'));
+    const ind = group.querySelector('.pill-indicator');
+    function moveTo(tab){
+      const gr = group.getBoundingClientRect();
+      const tr = tab.getBoundingClientRect();
+      ind.style.width = tr.width + 'px';
+      ind.style.transform = `translateX(${tr.left - gr.left - 4}px)`;
+    }
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => { t.classList.remove('is-active'); t.setAttribute('aria-selected','false'); });
+        tab.classList.add('is-active'); tab.setAttribute('aria-selected','true');
+        moveTo(tab);
+      });
+    });
+    // init position
+    const active = group.querySelector('.pill-tab.is-active') || tabs[0];
+    if (active) requestAnimationFrame(() => moveTo(active));
+    window.addEventListener('resize', () => { const a = group.querySelector('.pill-tab.is-active') || tabs[0]; if(a) moveTo(a); });
+  });
+
+  // 5. Skeleton handoff
+  function runSkeleton(){
+    const card = document.getElementById('skelDemo');
+    if (!card) return;
+    card.innerHTML = '<div class="skel skel-line" style="width:60%"></div><div class="skel skel-line"></div><div class="skel skel-line" style="width:80%"></div>';
+    setTimeout(() => {
+      card.innerHTML = `<div class="skel-real"><h5>${lang==='EN'?'Your report is ready':'Laporan anda sedia'}</h5><p>${lang==='EN'?'3 new updates were summarised for you.':'3 kemas kini baharu telah diringkaskan untuk anda.'}</p></div>`;
+    }, 1400);
+  }
+  runSkeleton();
+  document.querySelectorAll('.skel-replay').forEach(btn => btn.addEventListener('click', runSkeleton));
+
+  // 6. Button to progress
+  document.querySelectorAll('.prog-btn').forEach(btn => {
+    const fill = btn.querySelector('.prog-fill');
+    const text = btn.querySelector('.prog-text');
+    let busy = false;
+    btn.addEventListener('click', () => {
+      if (busy) return; busy = true;
+      btn.classList.remove('done'); btn.classList.add('loading');
+      text.textContent = (lang === 'EN' ? 'Sending…' : 'Menghantar…');
+      let p = 0;
+      const t = setInterval(() => {
+        p += Math.random() * 18 + 8;
+        if (p >= 100) { p = 100; clearInterval(t);
+          fill.style.width = '100%';
+          btn.classList.remove('loading'); btn.classList.add('done');
+          text.textContent = (lang === 'EN' ? 'Sent ✓' : 'Dihantar ✓');
+          setTimeout(() => { fill.style.width='0%'; btn.classList.remove('done'); text.textContent = (lang === 'EN' ? 'Send' : 'Hantar'); busy=false; }, 1600);
+        } else { fill.style.width = p + '%'; }
+      }, 180);
+    });
+  });
+
+  // 7. Origin-aware menu
+  document.querySelectorAll('.origin-wrap').forEach(wrap => {
+    const trigger = wrap.querySelector('.origin-trigger');
+    const menu = wrap.querySelector('.origin-menu');
+    if (!trigger || !menu) return;
+    function close(){ menu.classList.remove('open'); trigger.setAttribute('aria-expanded','false'); menu.setAttribute('aria-hidden','true'); }
+    trigger.addEventListener('pointerdown', (e) => {
+      const r = trigger.getBoundingClientRect();
+      const x = e.clientX - r.left; const y = e.clientY - r.top;
+      menu.style.transformOrigin = `${x}px ${-8}px`;
+    });
+    trigger.addEventListener('click', (e) => {
+      const open = menu.classList.contains('open');
+      if (open) { close(); return; }
+      const r = trigger.getBoundingClientRect();
+      // position from click point (fallback to center)
+      const localX = (e.clientX || (r.left + r.width/2)) - r.left;
+      menu.style.transformOrigin = `${Math.max(10, Math.min(localX, r.width-10))}px -8px`;
+      menu.classList.add('open'); trigger.setAttribute('aria-expanded','true'); menu.setAttribute('aria-hidden','false');
+    });
+    menu.querySelectorAll('button').forEach(b => b.addEventListener('click', close));
+    document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) close(); });
+  });
+
+  // 8. Search expand
+  document.querySelectorAll('.search-expand').forEach(wrap => {
+    const btn = wrap.querySelector('.search-expand-btn');
+    const input = wrap.querySelector('.search-expand-input');
+    btn.addEventListener('click', () => {
+      const open = wrap.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) input.focus(); else { input.value=''; }
+    });
+    input.addEventListener('blur', () => { if (!input.value) { wrap.classList.remove('open'); btn.setAttribute('aria-expanded','false'); } });
+  });
+
+  // 9. Velocity tilt
+  const tilt = document.getElementById('tiltCard');
+  if (tilt) {
+    let dragging=false, lastX=0, lastT=0, vx=0, raf=null;
+    function set(x, rot){ tilt.style.transform = `translate3d(${x}px,0,0) rotate(${rot}deg)`; }
+    function onDown(e){
+      dragging=true; tilt.classList.add('dragging'); tilt.setPointerCapture(e.pointerId);
+      lastX = e.clientX; lastT = performance.now(); vx = 0; cancelAnimationFrame(raf);
+    }
+    function onMove(e){
+      if(!dragging) return;
+      const now = performance.now(); const dx = e.clientX - lastX; const dt = Math.max(8, now - lastT);
+      vx = dx / dt * 16; // px per ~frame
+      const rot = Math.max(-12, Math.min(12, vx * 0.8));
+      const base = parseFloat(tilt.dataset.x||'0') + dx;
+      tilt.dataset.x = base;
+      set(base, rot);
+      lastX = e.clientX; lastT = now;
+    }
+    function springBack(){
+      let x = parseFloat(tilt.dataset.x||'0'); let rot = Math.max(-12, Math.min(12, vx*0.8));
+      function step(){
+        x *= 0.82; rot *= 0.82;
+        set(x, rot);
+        if (Math.abs(x) > 0.5 || Math.abs(rot) > 0.2) { raf = requestAnimationFrame(step); }
+        else { set(0,0); tilt.dataset.x='0'; }
+      }
+      step();
+    }
+    function onUp(){ if(!dragging) return; dragging=false; tilt.classList.remove('dragging'); springBack(); }
+    tilt.addEventListener('pointerdown', onDown);
+    tilt.addEventListener('pointermove', onMove);
+    tilt.addEventListener('pointerup', onUp);
+    tilt.addEventListener('pointercancel', onUp);
+    tilt.addEventListener('pointerleave', onUp);
+  }
+
+  // 10. Liquid heart
+  document.querySelectorAll('.liquid-heart').forEach(btn => {
+    const count = btn.querySelector('.heart-count');
+    let n = parseInt(count.textContent, 10) || 0;
+    btn.addEventListener('click', () => {
+      const liked = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!liked));
+      btn.classList.toggle('liked', !liked);
+      btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
+      n += liked ? -1 : 1; count.textContent = n;
+    });
+  });
+}
+
 applyLang("EN");
 onScroll();
 initSessionButtons();
+initMicroInteractions();
 })();
